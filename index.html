@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B3-Care</title>
+<meta name="description" content="B3-Care: penjemputan dan pencatatan limbah B3 untuk klinik, puskesmas, rumah sakit, laboratorium, dan bengkel di Kota Balikpapan. Harga tetap per kg, pesan lewat WhatsApp.">
+<meta property="og:title" content="B3-Care, jemput limbah B3 di Balikpapan">
+<meta property="og:description" content="Harga tetap untuk 13 jenis limbah, kalkulator jadwal jemput faskes, dan pemesanan lewat WhatsApp.">
+<meta name="theme-color" content="#0e5a36">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='12' width='40' height='40' rx='9' transform='rotate(45 32 32)' fill='%230e5a36'/%3E%3Crect x='16.5' y='16.5' width='31' height='31' rx='5.5' transform='rotate(45 32 32)' fill='none' stroke='%238bd15a' stroke-width='2.2'/%3E%3Cpath d='M23 41C23 30 30 23 41 23C41 34 34 41 23 41Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a working logistics product for clinics in Balikpapan: plain, exact, calm
+   IDEA a pickup-and-manifest service: price sheet, dispatch map, order ledger, monthly report
+   PICTURE the real map of Kota Balikpapan (6 kecamatan) with live armada markers
+   COLOUR white and pale sage surfaces, forest green brand, lime for live/active, amber and red only for status
+   TYPE Plus Jakarta Sans (Indonesian-made) for everything, Barlow Condensed only in the logo wordmark
+   LAYOUT public site: title left, map right, sections in full-width bands; admin: sidebar + dense work area; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1311);--surf:light-dark(#f4f7f5,#121a16);--card:light-dark(#ffffff,#17201b);--ink:light-dark(#0f1a14,#e8efea);--mut:light-dark(#5a6b61,#9fb0a6);--line:light-dark(#e2e9e4,#26332c);--g:#0e5a36;--gi:light-dark(#0e5a36,#86d39a);--gs:light-dark(#e7f2eb,#16281e);--lime:#8bd15a;--amb:light-dark(#9a5b00,#f2c94c);--ambs:light-dark(#fff3dc,#2b2210);--red:light-dark(#b42318,#f97066);--reds:light-dark(#fde8e6,#2c1614);--sea:light-dark(#dcebf1,#11222a);--land:light-dark(#f7faf6,#1b251f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800}h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}h3{font-size:20px;font-weight:700}h4{font-size:16px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(40px,6vw,80px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--g);background:var(--g);color:#fff;font:600 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.alt{background:var(--card);color:var(--gi);border-color:var(--line)}.btn.alt:hover{border-color:var(--gi)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px;border-radius:8px}.btn.red{background:transparent;color:var(--red);border-color:currentColor}
+.btn svg{width:18px;height:18px;flex:none}.btn:disabled{opacity:.5;cursor:progress}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--gi);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 35%,transparent)}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.mut{color:var(--mut)}.sm{font-size:14px}.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--gs);color:var(--gi)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.wait{background:var(--ambs);color:var(--amb)}.pill.no{background:var(--reds);color:var(--red)}.pill.done{background:var(--g);color:#fff}
+.note{padding:12px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--line);font-size:14px}.note.warn{background:var(--ambs);border-color:transparent}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:14px}th,td{padding:9px 8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lg" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="9" transform="rotate(45 32 32)" fill="#0e5a36"/><rect x="16.5" y="16.5" width="31" height="31" rx="5.5" transform="rotate(45 32 32)" fill="none" stroke="#8bd15a" stroke-width="2.2"/><path d="M23 41C23 30 30 23 41 23C41 34 34 41 23 41Z" fill="#fff"/><path d="M24.8 39.2Q31.5 32.5 38.6 25.4" fill="none" stroke="#0e5a36" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8.5h8M8 11.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="ic-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="17" r="1.8" fill="var(--card)" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17" r="1.8" fill="var(--card)" stroke="currentColor" stroke-width="1.8"/></symbol>
+</defs></svg>
+
+<!-- ===================== PUBLIC SHELL ===================== -->
+<div id="pub">
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px 22px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.logo svg{width:38px;height:38px;flex:none}.logo b{color:var(--gi)}
+.nav{display:flex;gap:2px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;padding:9px 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mut)}
+.nav a:hover{color:var(--ink);background:var(--surf)}.nav a.on{color:var(--ink);background:var(--gs)}
+.top .act{display:flex;gap:8px}
+@media(max-width:860px){.nav{order:3;flex-basis:100%;margin:0 -6px 8px}.top .act .btn.alt{display:none}}
+.fab{position:fixed;right:18px;bottom:18px;z-index:25;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:99px;background:#1f7a46;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.fab svg{width:20px;height:20px}
+@media(max-width:520px){.fab span{display:none}.fab{padding:14px}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#beranda" aria-label="B3-Care beranda"><svg aria-hidden="true"><use href="#lg"/></svg><span><b>B3</b>-Care</span></a>
+<nav class="nav" aria-label="Menu">
+<a href="#beranda">Beranda</a><a href="#harga">Harga &amp; ketentuan</a><a href="#lacak" data-std="Cek status">Lacak</a><a href="#pesanan" class="no-std">Pesanan saya</a><a href="#mitra">Iklan &amp; mitra</a>
+</nav>
+<div class="act"><a class="btn alt sm" href="#admin" id="toAdm" hidden>Portal admin</a><button class="btn sm" type="button" data-order>Pesan penjemputan</button></div>
+</div></header>
+
+<!-- BERANDA -->
+<main data-view="beranda">
+<style>
+.hero{background:var(--surf);border-bottom:1px solid var(--line)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"t m" "b m";grid-template-rows:auto 1fr;gap:0 48px;align-items:start;padding-block:clamp(32px,5vw,64px)}.ht{grid-area:t;align-self:end}.hb{grid-area:b}.hm{grid-area:m;align-self:center}
+.hero p.lead{font-size:18px;color:var(--mut);margin-top:16px}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.qtrack{display:flex;gap:8px;margin-top:28px;max-width:460px}.qtrack input,.tf input{text-transform:uppercase}.qtrack input::placeholder,.tf input::placeholder{text-transform:none}.qtrack .btn{flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--mut)}.facts b{color:var(--ink)}
+.mapcard{padding:0;overflow:hidden}
+.mapcard .hd{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.map{position:relative;height:clamp(300px,34vw,430px);background:var(--sea)}.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map.sm{height:300px}
+.mapcard .ft{padding:10px 16px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "b";row-gap:18px}.hm .map{height:280px}.hero p.lead{margin-top:0}}
+</style>
+<section class="hero"><div class="wrap hgrid">
+<h1 class="ht">Jemput limbah B3 di Balikpapan, tercatat sampai dimusnahkan</h1>
+<div class="hb"><p class="lead" data-std="B3-Care menghubungkan klinik, puskesmas, rumah sakit, laboratorium, dan bengkel dengan pengangkut limbah berizin. Pesan jemput lewat WhatsApp, dapatkan kode pengangkutan, dan terima rekap limbah bulanan dari admin.">B3-Care menghubungkan klinik, puskesmas, rumah sakit, laboratorium, dan bengkel dengan pengangkut limbah berizin. Pesan jemput, pantau posisi armada, dan unduh laporan limbah bulanan dari satu tempat.</p>
+<div class="hcta"><button class="btn" type="button" data-order>Pesan penjemputan</button><a class="btn alt" data-wa="Halo B3-Care, saya ingin bertanya tentang penjemputan limbah." href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-chat"/></svg>Tanya lewat WhatsApp</a></div>
+<form class="qtrack" id="qt"><input id="qtCode" aria-label="Kode pengangkutan" placeholder="Kode pengangkutan, mis. B3-2612-48213" autocomplete="off"><button class="btn alt" type="submit">Lacak</button></form>
+<div class="facts"><span><b>13</b> jenis limbah dengan harga tetap</span><span><b>6</b> kecamatan terlayani</span><span data-std="Rekap limbah bulanan dari admin">Laporan bulanan untuk pelaporan limbah</span></div>
+</div>
+<div class="card mapcard hm">
+<div class="hd"><h4>Area layanan Kota Balikpapan</h4><span class="pill no-std" id="fleetPill">Armada: memuat…</span></div>
+<div class="map" id="heroMap"><svg role="img" aria-label="Peta kecamatan Kota Balikpapan dengan posisi armada"></svg></div>
+<div class="ft"><span data-std="Enam kecamatan Kota Balikpapan yang dilayani.">Posisi armada diperbarui petugas, bukan GPS otomatis.</span><span>Batas wilayah: BPS 2020</span></div>
+</div>
+</div></section>
+
+<style>
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.flow4 .card{padding:20px}
+.flow4 svg{width:40px;height:40px;color:var(--gi);margin-bottom:12px}
+.flow4 p{font-size:15px;color:var(--mut);margin:6px 0 0}
+@media(max-width:900px){.flow4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.flow4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+<h2>Dari pesanan sampai laporan</h2>
+<div class="flow4">
+<div class="card"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="6" width="22" height="29" rx="3"/><path d="M14 15h12M14 21h12M14 27h7"/></svg><h3>Pesan</h3><p>Pilih jenis limbah, isi perkiraan berat, kecamatan, dan tanggal. Harga langsung terlihat.</p></div>
+<div class="card"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="3"/><path d="M6 16h28M13 5v7M27 5v7M15 25l4 4 7-8"/></svg><h3>Dikonfirmasi</h3><p>Admin memeriksa pesanan, menetapkan jadwal dan armada, lalu mengabari lewat WhatsApp.</p></div>
+<div class="card"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 35s11-10 11-18a11 11 0 0 0-22 0c0 8 11 18 11 18z"/><circle cx="20" cy="17" r="4"/></svg><h3>Dijemput dan dilacak</h3><p data-std="Admin mengabarkan status dan posisi armada lewat WhatsApp sampai limbah dimusnahkan.">Status dan posisi armada terlihat di halaman Lacak dengan kode pengangkutan.</p></div>
+<div class="card"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 34V6M8 34h26"/><path d="M14 27v-7M21 27V13M28 27v-11"/></svg><h3>Laporan bulanan</h3><p data-std="Rekap berat per jenis limbah dan biaya tiap bulan dikirim admin untuk keperluan pelaporan.">Rekap berat per jenis limbah dan biaya tiap bulan, siap diunduh untuk pelaporan.</p></div>
+</div></div></section>
+
+<style>
+.grp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.grp3 .card{padding:22px;display:flex;flex-direction:column;gap:6px}
+.grp3 .big{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--gi);white-space:nowrap}
+.grp3 ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.secthd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.grp3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--surf);border-block:1px solid var(--line)"><div class="wrap">
+<div class="secthd"><div><h2>Harga tetap per kelompok limbah</h2><p class="mut" style="margin-top:8px">Setiap jenis punya satu harga, diambil dari titik tengah rentang referensi.</p></div><a class="btn alt" href="#harga">Lihat semua harga dan minimal angkut</a></div>
+<div class="grp3" id="grp3"></div>
+</div></section>
+
+<section class="band" id="mitraBand" hidden><div class="wrap">
+<div class="secthd"><div><h2>Mitra pengangkut &amp; pengolah berizin</h2><p class="mut" style="margin-top:8px">B3-Care menyalurkan pesanan hanya ke mitra yang izinnya masih berlaku.</p></div></div>
+<div class="ads" id="mitraPub" style="margin-top:22px"></div>
+</div></section>
+<section class="band" id="sponsorBand" hidden><div class="wrap">
+<div class="secthd"><h2>Mitra B3-Care</h2><a class="btn alt sm" href="#mitra">Pasang iklan</a></div>
+<div class="ads" id="adsHome" style="margin-top:22px"></div>
+</div></section>
+
+<style>
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 56px;align-items:start}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px;font-weight:700}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:22px;color:var(--gi);font-weight:500}.acc details[open] summary::after{content:"−"}
+.acc ul{margin:0 0 16px;padding-left:20px;color:var(--mut)}.acc li{margin-bottom:4px}
+@media(max-width:860px){.guide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap guide">
+<div><h2>Panduan singkat limbah B3</h2><p class="mut" style="margin-top:10px">Ringkasan aturan dan kebiasaan aman yang perlu diketahui sebelum limbah dijemput.</p></div>
+<div class="acc">
+<details><summary>Apa itu limbah B3</summary><ul><li>Sisa kegiatan yang mengandung bahan berbahaya dan beracun dan dapat mencemari lingkungan atau membahayakan kesehatan.</li><li>Karakteristiknya: mudah meledak, mudah menyala, reaktif, infeksius, korosif, dan beracun.</li><li>Pengelolaannya diatur dalam PP Nomor 22 Tahun 2021 beserta peraturan turunannya.</li></ul></details>
+<details><summary>Batas waktu simpan limbah medis</summary><ul><li>Limbah infeksius, benda tajam, dan patologis paling lama 2 hari pada suhu di atas 0°C, atau 90 hari bila disimpan pada suhu 0°C atau lebih rendah (PermenLHK P.56/2015).</li><li>Klinik kecil tanpa pendingin sebaiknya memilih jadwal jemput rutin.</li></ul></details>
+<details><summary>Cara menyimpan sebelum dijemput</summary><ul><li>Pisahkan menurut jenis, gunakan wadah tertutup yang tidak bocor, dan pasang simbol serta label.</li><li>Limbah infeksius di kantong kuning, benda tajam di safety box.</li><li>Catat limbah masuk dan keluar di logbook.</li></ul></details>
+<details><summary>Mengapa harus pengangkut berizin</summary><ul><li>Setiap pengangkutan disertai manifest elektronik (Festronik) yang mencatat asal, jenis, jumlah, dan tujuan limbah.</li><li>Penghasil limbah tetap ikut bertanggung jawab bila limbahnya diserahkan ke pihak tanpa izin.</li></ul></details>
+<details><summary>APD dan keselamatan</summary><ul><li>Sarung tangan tahan bahan, masker atau respirator, pelindung mata, apron, dan sepatu keselamatan.</li><li>Jangan mencampur limbah yang tidak cocok, sediakan spill kit, dan jangan menutup ulang jarum.</li></ul></details>
+</div></div></section>
+</main>
+
+<!-- HARGA -->
+<main data-view="harga" hidden>
+<style>
+.ph{padding-block:clamp(32px,4vw,56px) 8px}
+.ph p{font-size:17px;color:var(--mut);margin-top:12px}
+.ptab td:first-child{font-weight:600}
+.ptab tr.grp td{background:var(--surf);font-weight:700;font-size:14px;color:var(--gi);padding-block:9px}
+.ptab .old{color:var(--mut);white-space:nowrap}.ptab .fix{font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.rules .card{padding:18px;font-size:15px}.rules h4{margin-bottom:6px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;margin-top:18px}
+.tool form{padding:22px;display:grid;gap:14px;align-content:start}
+.tool .out{background:var(--g);color:#fff;padding:22px;display:flex;flex-direction:column;gap:10px}
+.tool .out .big{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.03em;white-space:nowrap;line-height:1}
+.tool .out .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px;font-size:15px}
+.tool .out .row b{white-space:nowrap}
+.tool .out .btn{background:var(--lime);border-color:var(--lime);color:#0f1a14;align-self:flex-start;margin-top:auto}
+.tool .out small{color:#cfe6d6}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--g)}
+.src{font-size:13px;color:var(--mut)}.src a{color:var(--gi)}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}.tool{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap ph"><h1>Harga &amp; ketentuan angkut</h1><p>Satu harga tetap untuk setiap jenis limbah, diambil dari titik tengah rentang referensi. Contoh: limbah elektronik dengan rentang Rp 10.000–20.000 menjadi Rp 15.000 per kg.</p></section>
+<section class="wrap" style="padding-bottom:32px">
+<div class="card scroll"><table class="ptab"><thead><tr><th>Jenis limbah</th><th>Rentang referensi</th><th>Harga tetap</th><th>Minimal angkut</th><th class="r"><span class="sr" style="position:absolute;left:-9999px">Aksi</span></th></tr></thead><tbody id="ptab"></tbody></table></div>
+<div class="rules">
+<div class="card"><h4>Di bawah minimal angkut</h4>Pesanan tetap dilayani dengan tarif minimal, yaitu harga tetap dikali berat minimal jenis tersebut. Minimal ini menutup biaya perjalanan armada.</div>
+<div class="card"><h4>Harga akhir</h4>Berat ditimbang ulang saat penjemputan. Limbah tertentu, seperti bahan kimia campuran atau lampu, bisa perlu penilaian tambahan sebelum diangkut.</div>
+<div class="card"><h4>Status harga</h4>Harga dan minimal angkut adalah usulan B3-Care untuk tahap uji coba dan belum diverifikasi dengan pengangkut. Admin dapat mengubahnya kapan saja.</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--surf);border-top:1px solid var(--line)"><div class="wrap">
+<h2>Estimasi biaya</h2>
+<div class="card tool">
+<form id="ef"><div><label for="eItem">Jenis limbah</label><select id="eItem"></select></div><div><label for="eVol">Perkiraan berat / volume</label><input id="eVol" type="number" min="0" step="0.5" value="12" inputmode="decimal"></div><p class="sm mut" id="eHint" style="margin:0"></p></form>
+<div class="out" aria-live="polite"><span>Estimasi biaya</span><div class="big num" id="eTot">Rp 0</div><div class="row"><span>Harga tetap</span><b id="eP"></b></div><div class="row"><span>Berat yang ditagih</span><b id="eB"></b></div><button class="btn" type="button" id="eOrder">Pesan dengan estimasi ini</button></div>
+</div>
+
+<h2 style="margin-top:48px" id="kalkulator">Berapa sering limbah medis perlu dijemput?</h2>
+<p class="mut" style="margin-top:8px">Untuk klinik, puskesmas, rumah sakit, dan laboratorium. Perhitungan memakai data timbulan dari penelitian di Indonesia dan batas waktu simpan PermenLHK P.56/2015.</p>
+<div class="card tool">
+<form id="kf">
+<div><label for="kType">Jenis fasilitas</label><select id="kType"><option value="rj">Klinik / puskesmas rawat jalan</option><option value="ri">Puskesmas rawat inap</option><option value="rs">Rumah sakit</option><option value="lab">Laboratorium klinik</option></select></div>
+<div><label for="kN" id="kNl">Pasien per hari</label><input id="kN" type="number" min="1" step="1" value="60" inputmode="numeric"></div>
+<label class="chk"><input type="checkbox" id="kCold">Punya penyimpanan bersuhu 0°C atau lebih rendah</label>
+<div><label for="kOver">Timbulan per hari bila sudah ditimbang (kg, opsional)</label><input id="kOver" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Kosongkan untuk memakai perkiraan"></div>
+</form>
+<div class="out" aria-live="polite"><span>Jadwal jemput disarankan</span><div class="big" id="kInt">-</div><div class="row"><span>Perkiraan timbulan</span><b id="kDay"></b></div><div class="row"><span>Batas simpan</span><b id="kMax"></b></div><div class="row"><span>Berat per jemput</span><b id="kPer"></b></div><div class="row"><span>Biaya per jemput</span><b id="kCost"></b></div><div class="row"><span>Perkiraan biaya per bulan</span><b id="kMon"></b></div><small id="kNote"></small></div>
+</div>
+<div class="card scroll" style="margin-top:18px"><table><thead><tr><th>Dasar perhitungan</th><th>Angka</th><th>Sumber</th></tr></thead><tbody>
+<tr><td>Puskesmas / klinik rawat jalan</td><td class="nw">7,5 g per pasien per hari</td><td class="src"><a href="https://regulasi.bkpk.kemkes.go.id/detail/d5816b25-e8e7-44d2-bc4c-ae7c64f55ad3/unduh" target="_blank" rel="noopener">Kemenkes RI</a></td></tr>
+<tr><td>Puskesmas rawat inap</td><td class="nw">60,47 g per pasien per hari</td><td class="src"><a href="https://ejurnal.its.ac.id/index.php/teknik/article/download/18952/3176" target="_blank" rel="noopener">Jurnal Teknik ITS, 2016</a></td></tr>
+<tr><td>Rumah sakit di Indonesia</td><td class="nw">0,68 kg per tempat tidur per hari</td><td class="src"><a href="https://ejournal.undip.ac.id/index.php/jkli/article/download/53447/24488" target="_blank" rel="noopener">JKLI Undip, 2023</a></td></tr>
+<tr><td>Laboratorium klinik</td><td class="nw">12 kg per minggu</td><td class="src"><a href="https://core.ac.uk/download/287193638.pdf" target="_blank" rel="noopener">core.ac.uk</a></td></tr>
+<tr><td>Contoh nyata: 14 puskesmas Kota Yogyakarta</td><td class="nw">0,83–2,59 kg per hari</td><td class="src"><a href="https://dspace.uii.ac.id/handle/123456789/15339" target="_blank" rel="noopener">UII</a></td></tr>
+<tr><td>Batas simpan limbah infeksius</td><td class="nw">2 hari (&gt;0°C), 90 hari (≤0°C)</td><td class="src"><a href="https://www.peraturan.go.id/files/bn598-2016.pdf" target="_blank" rel="noopener">PermenLHK P.56/2015</a></td></tr>
+</tbody></table></div>
+</div></section>
+</main>
+
+<!-- LACAK -->
+<main data-view="lacak" hidden>
+<style>
+.tgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:28px 40px;align-items:start;padding-block:clamp(32px,4vw,56px)}
+.tf{display:flex;gap:8px;margin-top:18px}.tf input{text-transform:uppercase}.tf .btn{flex:none}
+.mf .top2{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.mf .code{font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kv div{padding:11px 18px;border-bottom:1px solid var(--line)}.kv div:nth-child(odd){border-right:1px solid var(--line)}
+.kv span{display:block;font-size:13px;color:var(--mut)}.kv b{font-weight:600;overflow-wrap:anywhere}
+.tl{list-style:none;margin:0;padding:14px 18px}
+.tl li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;padding:7px 0;align-items:baseline}
+.tl li::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--card);margin-top:3px}
+.tl li.ok::before{background:var(--g);border-color:var(--g)}.tl li.now::before{background:var(--lime);border-color:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 40%,transparent)}
+.tl li.no{color:var(--mut)}.tl time{font-size:13px;color:var(--mut);white-space:nowrap}
+.mf .map{border-top:1px solid var(--line)}
+.olist{display:grid;gap:8px;margin-top:10px}
+.oi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer;width:100%}
+.oi:hover{border-color:var(--gi)}.oi b{font-weight:700}.oi span{font-size:13px;color:var(--mut)}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.kv{grid-template-columns:minmax(0,1fr)}.kv div:nth-child(odd){border-right:0}.tl li{grid-template-columns:22px minmax(0,1fr)}.tl time{grid-column:2}}
+</style>
+<section class="wrap tgrid">
+<div>
+<h1 data-std="Cek status pengangkutan">Lacak pengangkutan</h1>
+<p class="mut" style="margin-top:12px" data-std="Masukkan kode pengangkutan dari pesan konfirmasi, lalu tanyakan statusnya langsung ke admin lewat WhatsApp.">Status berdasarkan catatan pesanan dan pembaruan petugas. Posisi armada diperbarui petugas, bukan GPS otomatis.</p>
+<form class="tf" id="tf"><input id="tCode" aria-label="Kode pengangkutan" placeholder="B3-2612-48213" autocomplete="off"><button class="btn" type="submit">Lacak</button></form>
+<p class="note no-std" id="tAcc" style="margin-top:14px">Menghubungkan ke database…</p>
+<div id="tMineWrap" hidden style="margin-top:22px"><h4>Pesanan dari akun ini</h4><div class="olist" id="tMine"></div></div>
+</div>
+<div id="tRes" aria-live="polite"><div class="card" style="padding:28px"><h3>Masukkan kode pengangkutan</h3><p class="mut" style="margin:8px 0 0">Kode dikirim saat pesanan dibuat dan tercantum di pesan WhatsApp konfirmasi.</p></div></div>
+</section>
+</main>
+
+<!-- PESANAN SAYA (portal pengguna) -->
+<main data-view="pesanan" hidden>
+<style>
+.uh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-block:clamp(32px,4vw,56px) 20px}
+.ugrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:56px}
+.panel{padding:18px}.panel .hd{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.panel .hd select{width:auto;min-height:40px;padding:6px 10px}
+.empty{padding:24px;text-align:left;color:var(--mut)}
+@media(max-width:900px){.ugrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap uh"><div><h1>Pesanan saya</h1><p class="mut" style="margin:10px 0 0">Riwayat penjemputan dan laporan limbah bulanan untuk akun ini.</p></div><button class="btn" type="button" data-order>Pesan penjemputan</button></section>
+<section class="wrap"><p class="note" id="uAcc">Menghubungkan ke database…</p></section>
+<section class="wrap ugrid" style="margin-top:18px">
+<div class="card panel"><div class="hd"><h3>Riwayat pesanan</h3><span class="sm mut" id="uCount"></span></div><div class="olist" id="uList"></div></div>
+<div class="card panel"><div class="hd"><h3>Laporan bulanan</h3><select id="uMonth" aria-label="Bulan laporan"></select></div><div id="uRep"></div><div class="hcta" style="margin-top:14px"><button class="btn alt sm" type="button" id="uDl">Unduh CSV</button><button class="btn alt sm" type="button" id="uCopy">Salin tabel</button></div></div>
+</section>
+</main>
+
+<!-- MITRA / IKLAN -->
+<main data-view="mitra" hidden>
+<style>
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.pk .card{padding:22px;display:flex;flex-direction:column;gap:8px}
+.pk .pr{font-size:28px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--gi)}.pk .pr small{font-size:14px;color:var(--mut);font-weight:500}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:12px}
+.ad{padding:18px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ad .tag{font-size:12px;font-weight:700;color:var(--mut)}
+.ad a{color:var(--gi);font-weight:600;font-size:14px}
+@media(max-width:860px){.pk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap ph"><h1>Iklan &amp; kemitraan</h1><p>Pengolah dan pengangkut berizin, vendor APD, laboratorium, dan konsultan lingkungan dapat tampil di depan klinik dan fasilitas kesehatan di Balikpapan. Pendapatan iklan ini membiayai operasional B3-Care selain komisi pesanan.</p></section>
+<section class="wrap" style="padding-bottom:24px"><div class="pk" id="pkList"></div><p class="sm mut" style="margin-top:12px">Harga paket adalah usulan tahap uji coba.</p></section>
+<section class="wrap" style="padding-bottom:64px"><h2 style="margin-bottom:16px">Mitra yang sedang tampil</h2><div class="ads" id="adsAll"></div></section>
+</main>
+
+<style>
+.foot{background:#0b3f27;color:#d7e8dc;margin-top:0}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px;padding-block:44px}
+.foot a{color:#d7e8dc;text-decoration:none;display:block;padding:4px 0}.foot a:hover{color:#fff}
+.foot a.logo{display:flex}.foot h4{color:#fff;margin-bottom:8px}.foot .logo{color:#fff}.foot .logo b{color:var(--lime)}
+.foot .cp{grid-column:1/-1;border-top:1px solid #255a3d;padding-top:16px;font-size:13px;color:#a9c7b3}
+@media(max-width:760px){.foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="foot"><div class="wrap">
+<div><a class="logo" href="#beranda"><svg aria-hidden="true"><use href="#lg"/></svg><span><b>B3</b>-Care</span></a><p style="margin-top:10px;font-size:15px">Platform penjemputan dan pencatatan limbah B3 untuk fasilitas kesehatan dan usaha di Kota Balikpapan.</p></div>
+<div><h4>Layanan</h4><a href="#harga">Harga &amp; ketentuan</a><a href="#lacak" data-std="Cek status">Lacak pengangkutan</a><a href="#pesanan" class="no-std">Pesanan saya</a></div>
+<div><h4>B3-Care</h4><a href="#mitra">Iklan &amp; mitra</a><a href="#harga" data-goto="kalkulator">Kalkulator faskes</a><a href="#admin" class="no-std">Portal admin</a></div>
+<div><h4>Kontak</h4><a data-wa="Halo B3-Care, saya ingin bertanya." href="#" target="_blank" rel="noopener">WhatsApp <span class="waNum"></span></a><span style="font-size:14px">Kota Balikpapan, Kalimantan Timur</span></div>
+<div class="cp">© 2026 B3-Care</div>
+</div></footer>
+<a class="fab" data-wa="Halo B3-Care, saya ingin bertanya tentang penjemputan limbah." href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp B3-Care"><svg aria-hidden="true"><use href="#ic-chat"/></svg><span>WhatsApp</span></a>
+</div>
+
+<!-- ===================== ADMIN SHELL ===================== -->
+<div id="adm" hidden>
+<style>
+#adm{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;background:var(--surf)}
+.side{background:#0b3f27;color:#d7e8dc;padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side .logo{color:#fff;margin:0 6px 18px}.side .logo b{color:var(--lime)}
+.side a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;color:#cfe3d5}
+.side a:hover{background:#0f4d30;color:#fff}.side a.on{background:#145c3a;color:#fff}
+.side a b{background:var(--lime);color:#0f1a14;border-radius:99px;font-size:12px;padding:1px 8px}
+.side .logo{justify-content:flex-start}.side .logo b{background:none;color:var(--lime);padding:0;font-size:inherit;border-radius:0}.side .sp{flex:1}.side .back{border:1px solid #2a6a48}
+.amain{padding:24px clamp(16px,3vw,36px) 56px;min-width:0}
+.ahd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.ahd p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi .card{padding:16px}.kpi span{font-size:13px;color:var(--mut);font-weight:600}.kpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px;white-space:nowrap}.kpi small{color:var(--mut)}
+.ag2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{font:600 14px "Plus Jakarta Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button b{margin-left:6px;color:var(--gi)}.tabs button.on{background:var(--g);border-color:var(--g);color:#fff}.tabs button.on b{color:var(--lime)}
+.oc{margin-bottom:12px;overflow:hidden}
+.oc .h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.oc .h .code{font-weight:800;font-size:18px;white-space:nowrap}.oc .h .when{margin-left:auto;font-size:13px;color:var(--mut)}
+.oc .kv{grid-template-columns:repeat(4,minmax(0,1fr))}.oc .kv div{border-right:1px solid var(--line)}.oc .kv div:nth-child(4n){border-right:0}
+.oc .ac{display:flex;flex-wrap:wrap;gap:10px 16px;padding:12px 16px;align-items:end}
+.oc .ac .g{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.oc .ac label{font-size:13px;margin-bottom:4px}.oc .ac input,.oc .ac select{min-height:38px;padding:6px 10px;width:auto;font-size:15px}
+.prog{display:flex;gap:4px;align-items:center}.prog i{width:22px;height:6px;border-radius:3px;background:var(--line)}.prog i.ok{background:var(--g)}.prog i.now{background:var(--lime)}
+.err{color:var(--red);font-size:14px;flex-basis:100%}
+.ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}.ks .chk{font-weight:500;font-size:14px}.ks .chk input{width:18px;height:18px}
+.paste{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.paste input{flex:1 1 240px;min-height:40px;padding:6px 10px;font-size:15px}.paste .sm{flex-basis:100%}
+.bar .t em{position:absolute;top:0;bottom:0;width:2px;background:var(--red)}
+.cmp th,.cmp td{padding:10px 8px}.simt input{min-width:5em}.simt td{vertical-align:middle}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:14px;border-radius:7px;background:var(--line);display:flex;overflow:hidden}.bar .t i{display:block;height:100%}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:10px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form2 .full{grid-column:1/-1}
+.mini input{min-height:38px;padding:6px 10px;font-size:15px}.mini td:last-child{white-space:nowrap}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}.fr.on{border-color:var(--gi);box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 30%,transparent)}.fr>span{font-size:13px;color:var(--mut)}.fr .fb{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:1100px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ag2{grid-template-columns:minmax(0,1fr)}.oc .kv{grid-template-columns:repeat(2,minmax(0,1fr))}.oc .kv div:nth-child(4n){border-right:1px solid var(--line)}.oc .kv div:nth-child(2n){border-right:0}}
+@media(max-width:860px){#adm{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:10px}.side .logo{margin:0 10px 0 4px;flex-basis:100%;padding:6px 0}.side .sp{display:none}.side a{padding:8px 10px;font-size:14px}}
+@media(max-width:480px){.kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi b{font-size:22px}.oc .kv{grid-template-columns:minmax(0,1fr)}.oc .kv div{border-right:0!important}.form2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<aside class="side">
+<a class="logo" href="#admin" style="padding:0;background:none"><svg aria-hidden="true"><use href="#lg"/></svg><span><b>B3</b>-Care Admin</span></a>
+<a href="#admin">Ringkasan</a><a href="#admin-pesanan">Pesanan <b id="sbWait" hidden></b></a><a href="#admin-mitra">Mitra berizin</a><a href="#admin-armada">Armada &amp; peta</a><a href="#admin-laporan">Laporan</a><a href="#admin-simulasi">Simulasi bisnis</a><a href="#admin-iklan">Iklan mitra</a><a href="#admin-pengaturan">Pengaturan</a>
+<span class="sp"></span><a class="back" href="#beranda">Lihat web pengguna</a>
+</aside>
+<div class="amain">
+<p class="note warn" id="aGate" hidden></p>
+<div id="aViews">
+
+<section data-av="admin">
+<div class="ahd"><div><h2>Ringkasan</h2><p id="aToday"></p></div><button class="btn" type="button" data-order>Tambah pesanan manual</button></div>
+<p class="note warn" id="aWarn" hidden style="margin-bottom:14px"></p><div class="kpi" id="aKpi"></div>
+<div class="ag2"><div class="card panel"><div class="hd"><h3>Perlu tindakan</h3><a class="btn alt sm" href="#admin-pesanan">Semua pesanan</a></div><div id="aTodo"></div></div>
+<div class="card mapcard"><div class="hd"><h4>Posisi armada</h4><a class="btn alt sm" href="#admin-armada">Atur</a></div><div class="map sm" id="dashMap"><svg role="img" aria-label="Peta armada"></svg></div></div></div>
+</section>
+
+<section data-av="admin-pesanan" hidden>
+<div class="ahd"><div><h2>Pesanan</h2><p>Terima atau tolak, tetapkan jadwal dan armada, lalu naikkan status setiap tahap.</p></div><button class="btn" type="button" data-order>Tambah pesanan manual</button></div>
+<p class="note warn" id="oNoMitra" hidden style="margin-bottom:12px">Belum ada mitra aktif. Tambahkan pengangkut berizin di <a href="#admin-mitra">Mitra berizin</a> sebelum menerima pesanan.</p><div class="tabs" id="oTabs"></div>
+<input id="oQ" type="search" placeholder="Cari kode, instansi, kecamatan, atau jenis limbah" aria-label="Cari pesanan" style="max-width:420px;margin-bottom:14px">
+<div id="oList"></div>
+</section>
+
+<section data-av="admin-armada" hidden>
+<div class="ahd"><div><h2>Armada &amp; peta</h2><p>Pilih armada, lalu klik peta di posisi terakhir yang dikirim sopir lewat WhatsApp.</p></div></div>
+<div class="ag2">
+<div class="card mapcard"><div class="hd" style="flex-direction:column;align-items:stretch"><h4 id="pickHint">Pilih armada di daftar untuk memindahkan posisinya</h4><div class="paste" id="fPasteRow" hidden><input id="fPaste" aria-label="Tempel lokasi dari WhatsApp" placeholder="Tempel link lokasi dari WhatsApp atau koordinat"><button class="btn sm" type="button" id="fPasteBtn">Pakai lokasi</button><span class="sm mut" id="fPasteMsg" hidden></span></div></div><div class="map" id="fleetMap"><svg role="img" aria-label="Peta penempatan armada"></svg></div><div class="ft"><span>Klik peta untuk menaruh armada terpilih.</span><span>Batas wilayah: BPS 2020</span></div></div>
+<div>
+<div class="card panel"><div class="hd"><h3>Daftar armada</h3></div><div id="fList"></div></div>
+<form class="card panel form2" id="fAdd" style="margin-top:14px"><h3 class="full" id="fAddT">Tambah armada</h3><div><label for="fPl">Plat nomor</label><input id="fPl" required placeholder="KT 8123 AB"></div><div><label for="fSp">Nama sopir</label><input id="fSp" required></div><div><label for="fHp">WhatsApp sopir</label><input id="fHp" type="tel" inputmode="tel"></div><div><label for="fMt">Milik mitra</label><select id="fMt"></select></div><div class="full"><button class="btn" type="submit" id="fSub">Simpan armada</button> <button class="btn alt" type="button" id="fCancel" hidden>Batal ubah</button> <span class="err" id="fErr" hidden></span></div></form>
+</div></div>
+</section>
+
+<section data-av="admin-laporan" hidden>
+<div class="ahd"><div><h2>Laporan</h2><p>Pesanan, volume limbah, dan pendapatan per bulan. Pendapatan = komisi pesanan + iklan mitra.</p></div><div class="hcta" style="margin:0"><select id="rMonth" aria-label="Bulan" style="width:auto"></select><button class="btn alt" type="button" id="rDl">Unduh CSV</button><button class="btn alt" type="button" id="rCopy">Salin</button></div></div>
+<div class="kpi" id="rKpi"></div>
+<div class="ag2">
+<div class="card panel"><div class="hd"><h3>Pendapatan 6 bulan terakhir</h3></div><div class="leg"><span><i style="background:var(--g)"></i>Komisi</span><span><i style="background:var(--lime)"></i>Iklan mitra</span></div><div class="bars" id="rTrend"></div></div>
+<div class="card panel"><div class="hd"><h3>Sumber pendapatan bulan ini</h3></div><div id="rSrc"></div></div>
+</div>
+<div class="card panel scroll" style="margin-top:16px"><div class="hd"><h3>Bagi hasil per mitra</h3><span class="sm mut">Bagian mitra = nilai transaksi dikurangi komisi B3-Care</span></div><div id="rMitra"></div></div>
+<div class="ag2" style="margin-top:16px">
+<div class="card panel scroll"><div class="hd"><h3>Volume per jenis limbah</h3></div><div id="rVol"></div></div>
+<div class="card panel"><div class="hd"><h3>Pesanan per kecamatan</h3></div><div class="bars" id="rKec"></div></div>
+</div>
+</section>
+
+<section data-av="admin-mitra" hidden>
+<div class="ahd"><div><h2>Mitra berizin</h2><p>Pengangkut dan pengolah berizin yang menjalankan penjemputan. B3-Care menyalurkan pesanan dan mengambil komisi; sisanya menjadi bagian mitra.</p></div></div>
+<div class="kpi" id="mKpi"></div>
+<div class="ag2"><div class="card panel"><div class="hd"><h3>Daftar mitra</h3></div><div id="mList"></div></div>
+<form class="card panel form2" id="mForm"><h3 class="full" id="mFormT">Tambah mitra</h3>
+<div class="full"><label for="mNm">Nama badan usaha</label><input id="mNm" required placeholder="PT atau CV ..."></div>
+<div><label for="mJn">Peran</label><select id="mJn"><option>Pengangkut</option><option>Pengolah</option><option>Pengangkut dan pengolah</option></select></div>
+<div><label for="mWa">WhatsApp</label><input id="mWa" type="tel" inputmode="tel"></div>
+<div><label for="mIz">Nomor izin / persetujuan teknis</label><input id="mIz" required></div>
+<div><label for="mExp">Berlaku sampai</label><input id="mExp" type="date"></div>
+<div class="full"><label>Jenis limbah yang dilayani</label><div class="ks" id="mKs"></div></div>
+<label class="chk full"><input type="checkbox" id="mOn" checked>Aktif menerima pesanan</label>
+<div class="full"><button class="btn" type="submit" id="mSub">Simpan mitra</button> <button class="btn alt" type="button" id="mCancel" hidden>Batal ubah</button> <span class="err" id="mErr" hidden></span></div>
+</form></div>
+</section>
+
+<section data-av="admin-simulasi" hidden>
+<div class="ahd"><div><h2 id="simHead">Simulasi bisnis</h2><p id="simSub"></p></div><div class="hcta" style="margin:0"><button class="btn alt" type="button" id="simReset">Kembali ke angka awal</button><button class="btn" type="button" id="simSave">Simpan skenario</button></div></div>
+<div class="kpi" id="simKpi"></div>
+<form id="simForm" class="ag2">
+<div>
+<div class="card panel scroll"><div class="hd"><h3>Pasar sasaran di Balikpapan</h3></div><table class="mini simt"><thead><tr><th>Segmen</th><th>Jumlah</th><th>Target %</th><th>Limbah / bulan / lokasi</th><th>Jemput / bulan</th></tr></thead><tbody id="simSeg"></tbody></table></div>
+<div class="card panel form2" style="margin-top:14px"><h3 class="full">Asumsi umum</h3><div><label for="simKom">Komisi B3-Care (%)</label><input id="simKom" type="number" min="0" max="50" step="0.5"></div><div><label for="simRamp">Bulan sampai target tercapai</label><input id="simRamp" type="number" min="1" max="24" step="1"></div><div class="full"><label for="simModal">Modal awal (Rp)</label><input id="simModal" type="number" min="0" step="1000000"></div></div>
+<div class="card panel" style="margin-top:14px"><div class="hd"><h3>Slot iklan terjual per bulan</h3></div><table class="mini"><tbody id="simAds"></tbody></table></div>
+<div class="card panel" style="margin-top:14px"><div class="hd"><h3>Biaya operasional per bulan (Rp)</h3></div><table class="mini"><tbody id="simCost"></tbody></table></div>
+</div>
+<div>
+<div class="card panel"><div class="hd"><h3>Laba per bulan, 12 bulan pertama</h3></div><div class="leg"><span><i style="background:var(--g)"></i>Komisi</span><span><i style="background:var(--lime)"></i>Iklan</span><span><i style="background:var(--red);width:3px"></i>Biaya bulanan</span></div><div class="bars" id="simChart"></div></div>
+</div>
+</form>
+<div class="ag2" style="margin-top:16px"><div class="card panel scroll" ><div class="hd"><h3>Kontribusi per segmen (target penuh)</h3></div><table><thead><tr><th>Segmen</th><th class="r">Lokasi</th><th class="r">Ditagih / bln</th><th class="r">Transaksi</th><th class="r">Komisi</th></tr></thead><tbody id="simSegOut"></tbody></table></div><div class="card panel scroll" ><div class="hd"><h3>Perbandingan komisi</h3></div><table class="cmp"><thead><tr><th>Komisi</th><th class="r">Pendapatan / bln</th><th class="r">Laba / bln</th><th class="r">Balik modal</th></tr></thead><tbody id="simCmp"></tbody></table></div></div>
+<div class="card panel scroll" style="margin-top:16px"><div class="hd"><h3>Dasar angka</h3></div><table><tbody>
+<tr><td>Faskes di Balikpapan</td><td>69 klinik pratama, 2 klinik utama, 20 puskesmas non rawat inap (2021); 27 puskesmas, 10 RS umum dan 4–5 RS khusus (2022)</td><td class="src"><a href="https://dinkes.balikpapan.go.id/files/profil_2021_20250417061929.pdf" target="_blank" rel="noopener">Profil Kesehatan 2021</a>, <a href="https://dinkes.balikpapan.go.id/files/profil_2022_20250417061956.pdf" target="_blank" rel="noopener">2022</a></td></tr>
+<tr><td>Timbulan limbah medis</td><td>7,5 g/pasien/hari (puskesmas), 0,83–2,59 kg/hari (14 puskesmas Yogyakarta), 0,68 kg/tempat tidur/hari (RS)</td><td class="src"><a href="https://regulasi.bkpk.kemkes.go.id/detail/d5816b25-e8e7-44d2-bc4c-ae7c64f55ad3/unduh" target="_blank" rel="noopener">Kemenkes</a>, <a href="https://dspace.uii.ac.id/handle/123456789/15339" target="_blank" rel="noopener">UII</a>, <a href="https://ejournal.undip.ac.id/index.php/jkli/article/download/53447/24488" target="_blank" rel="noopener">JKLI</a></td></tr>
+<tr><td>Asumsi B3-Care</td><td>Target pakai, jumlah lab dan bengkel, volume oli, jemput per bulan, slot iklan, biaya, dan modal awal adalah perkiraan yang bisa diubah.</td><td class="src">Asumsi</td></tr>
+</tbody></table></div>
+</section>
+
+<section data-av="admin-iklan" hidden>
+<div class="ahd"><div><h2>Iklan mitra</h2><p>Kontrak iklan menjadi sumber pendapatan kedua dan langsung tampil di web pengguna saat aktif.</p></div></div>
+<div class="ag2">
+<div class="card panel"><div class="hd"><h3>Kontrak iklan</h3></div><div id="adList"></div></div>
+<form class="card panel form2" id="adForm"><h3 class="full">Tambah kontrak iklan</h3>
+<div class="full"><label for="adM">Nama mitra</label><input id="adM" required></div>
+<div><label for="adK">Kategori</label><select id="adK"><option>Pengolah limbah berizin</option><option>Pengangkut berizin</option><option>Vendor APD</option><option>Laboratorium</option><option>Konsultan lingkungan</option><option>Lainnya</option></select></div>
+<div><label for="adP">Paket</label><select id="adP"></select></div>
+<div><label for="adS">Mulai bulan</label><input id="adS" type="month" required></div>
+<div><label for="adD">Durasi (bulan)</label><input id="adD" type="number" min="1" max="24" value="3" required></div>
+<div class="full"><label for="adT">Kalimat iklan</label><input id="adT" maxlength="120" required placeholder="Insinerator berizin, jemput terjadwal se-Balikpapan"></div>
+<div><label for="adW">WhatsApp mitra</label><input id="adW" type="tel" inputmode="tel"></div>
+<div><label for="adU">Situs (https, opsional)</label><input id="adU" type="url" placeholder="https://"></div>
+<div class="full"><button class="btn" type="submit">Simpan kontrak</button> <span class="err" id="adErr" hidden></span></div>
+</form></div>
+</section>
+
+<section data-av="admin-pengaturan" hidden>
+<div class="ahd"><div><h2>Pengaturan</h2><p>Nomor WhatsApp, komisi, harga tetap, minimal angkut, dan paket iklan. Perubahan langsung berlaku di web pengguna.</p></div><button class="btn" type="button" id="sSave">Simpan pengaturan</button></div>
+<p class="note" id="sMsg" hidden></p>
+<div class="ag2">
+<div class="card panel scroll"><div class="hd"><h3>Harga &amp; minimal angkut</h3></div><table class="mini"><thead><tr><th>Jenis</th><th>Harga tetap (Rp)</th><th>Minimal</th></tr></thead><tbody id="sItems"></tbody></table></div>
+<div>
+<div class="card panel form2"><h3 class="full">Umum</h3><div class="full"><label for="sWa">WhatsApp admin</label><input id="sWa" type="tel" inputmode="tel"></div><div class="full"><label for="sKom">Komisi B3-Care (%)</label><input id="sKom" type="number" min="0" max="50" step="0.5"></div></div>
+<div class="card panel" style="margin-top:14px"><div class="hd"><h3>Paket iklan</h3></div><table class="mini"><thead><tr><th>Nama paket</th><th>Rp / bulan</th></tr></thead><tbody id="sPk"></tbody></table></div>
+</div></div>
+</section>
+
+</div></div>
+</div>
+
+<!-- ORDER DIALOG -->
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(6,20,12,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh button{background:none;border:0;font-size:26px;line-height:1;color:var(--mut);cursor:pointer;width:44px;height:44px;border-radius:10px}.dh button:hover{background:var(--surf)}
+.db{padding:20px;display:grid;gap:14px}
+.sum{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--gs);flex-wrap:wrap}
+.sum b{font-size:22px;font-weight:800;white-space:nowrap}
+pre.out{white-space:pre-wrap;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.55 "Plus Jakarta Sans",sans-serif;margin:0;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+</style>
+<dialog id="od" aria-labelledby="odT">
+<div class="dh"><h3 id="odT">Pesan penjemputan</h3><button type="button" id="odX" aria-label="Tutup">×</button></div>
+<form class="db" id="of">
+<div class="two"><div><label for="oInst">Nama instansi / usaha</label><input id="oInst" required autocomplete="organization"></div><div><label for="oFac">Jenis fasilitas</label><select id="oFac"><option>Klinik</option><option>Puskesmas</option><option>Rumah sakit</option><option>Laboratorium</option><option>Bengkel</option><option>Industri</option><option>Hotel / restoran</option><option>Lainnya</option></select></div></div>
+<div class="two"><div><label for="oHp">WhatsApp penanggung jawab</label><input id="oHp" required type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx"></div><div><label for="oItem">Jenis limbah</label><select id="oItem"></select></div></div>
+<div class="two"><div><label for="oVol">Perkiraan berat (<span id="oUnit">kg</span>)</label><input id="oVol" type="number" min="0.5" step="0.5" required inputmode="decimal"></div><div><label for="oDate">Tanggal jemput diminta</label><input id="oDate" type="date" required></div></div>
+<div class="two"><div><label for="oKec">Kecamatan</label><select id="oKec"></select></div><div><label for="oAddr">Alamat lengkap</label><input id="oAddr" required autocomplete="street-address"></div></div>
+<div><label for="oNote">Catatan (opsional)</label><input id="oNote" placeholder="Mis. 3 safety box, akses truk sempit"></div>
+<div class="sum"><span id="oCalc" class="sm"></span><b id="oTot" class="num"></b></div>
+<button class="btn" type="submit" id="oSub">Kirim pesanan</button>
+</form>
+<div class="db" id="oRes" hidden></div>
+</dialog>
+
+<script>
+{
+const GEO={"kec":[{"n":"Balikpapan Selatan","c":[116.8944,-1.2424],"g":{"type":"Polygon","coordinates":[[[116.8725,-1.2759],[116.8623,-1.2768],[116.8562,-1.2753],[116.8596,-1.2719],[116.8591,-1.2703],[116.861,-1.2716],[116.8633,-1.2674],[116.8708,-1.2601],[116.8685,-1.2585],[116.8646,-1.2585],[116.864,-1.2536],[116.862,-1.2534],[116.8561,-1.2465],[116.8572,-1.245],[116.8735,-1.2385],[116.875,-1.2315],[116.8685,-1.2264],[116.8852,-1.2201],[116.8889,-1.2137],[116.9081,-1.2036],[116.9088,-1.2102],[116.9067,-1.2235],[116.9093,-1.2248],[116.9088,-1.2284],[116.9119,-1.2299],[116.9135,-1.233],[116.9214,-1.2344],[116.9229,-1.2398],[116.93,-1.2484],[116.9315,-1.2539],[116.9142,-1.2627],[116.9071,-1.2635],[116.9055,-1.2675],[116.8841,-1.2766],[116.8821,-1.2761],[116.8809,-1.2735],[116.8725,-1.2759]]]}},{"n":"Balikpapan Kota","c":[116.823,-1.2671],"g":{"type":"Polygon","coordinates":[[[116.8366,-1.2782],[116.8108,-1.2821],[116.8091,-1.2769],[116.8053,-1.2733],[116.81,-1.2673],[116.8115,-1.2675],[116.8107,-1.2666],[116.8122,-1.2668],[116.8121,-1.2632],[116.8141,-1.2617],[116.8124,-1.2615],[116.8129,-1.2591],[116.8127,-1.2613],[116.8141,-1.2615],[116.8157,-1.26],[116.815,-1.2588],[116.8162,-1.2588],[116.8147,-1.2566],[116.818,-1.2564],[116.8225,-1.2532],[116.8239,-1.2537],[116.8233,-1.2563],[116.8261,-1.2622],[116.828,-1.2598],[116.8311,-1.2588],[116.8356,-1.2686],[116.8327,-1.2712],[116.8365,-1.2713],[116.8367,-1.2751],[116.8387,-1.2722],[116.8404,-1.273],[116.8435,-1.2715],[116.8421,-1.2629],[116.8442,-1.262],[116.85,-1.2648],[116.8511,-1.2613],[116.854,-1.2614],[116.8577,-1.2541],[116.8565,-1.2519],[116.8636,-1.2534],[116.8646,-1.2585],[116.8708,-1.2598],[116.8687,-1.2634],[116.8633,-1.2674],[116.861,-1.2716],[116.8591,-1.2703],[116.8596,-1.2719],[116.8562,-1.2753],[116.8487,-1.2757],[116.8426,-1.2778],[116.8425,-1.2788],[116.8366,-1.2782]]]}},{"n":"Balikpapan Timur","c":[116.9704,-1.1795],"g":{"type":"Polygon","coordinates":[[[116.9319,-1.2539],[116.93,-1.2484],[116.9229,-1.2398],[116.9214,-1.2344],[116.9135,-1.233],[116.9119,-1.2299],[116.9088,-1.2284],[116.9093,-1.2248],[116.9067,-1.2235],[116.9081,-1.219],[116.9084,-1.2052],[116.9316,-1.1751],[116.929,-1.1748],[116.9285,-1.168],[116.9232,-1.1629],[116.9194,-1.1553],[116.9148,-1.1525],[116.9172,-1.1411],[116.9148,-1.1313],[116.9155,-1.1232],[116.9239,-1.1148],[116.9289,-1.1056],[116.934,-1.1083],[116.9405,-1.1073],[116.9488,-1.1084],[116.9575,-1.1129],[116.9635,-1.1209],[116.9687,-1.122],[116.9724,-1.1254],[116.9951,-1.1316],[117.0037,-1.1303],[117.018,-1.1365],[117.0225,-1.1413],[117.017,-1.1533],[117.017,-1.1666],[117.0111,-1.184],[117.0004,-1.2004],[116.9821,-1.2119],[116.9774,-1.2169],[116.9752,-1.216],[116.9713,-1.2251],[116.9534,-1.2364],[116.9452,-1.2448],[116.9355,-1.2519],[116.9319,-1.2539]]]}},{"n":"Balikpapan Utara","c":[116.8756,-1.1539],"g":{"type":"Polygon","coordinates":[[[116.875,-1.2315],[116.8735,-1.2385],[116.857,-1.2453],[116.8555,-1.2429],[116.85,-1.2401],[116.8471,-1.2428],[116.8453,-1.2387],[116.84,-1.2391],[116.8395,-1.2406],[116.8351,-1.242],[116.8325,-1.2416],[116.8294,-1.2369],[116.8305,-1.2326],[116.8343,-1.2276],[116.8305,-1.2261],[116.8308,-1.2174],[116.828,-1.2118],[116.8366,-1.2069],[116.8416,-1.2076],[116.8375,-1.2003],[116.8387,-1.1983],[116.8427,-1.1991],[116.8419,-1.1957],[116.8434,-1.1949],[116.8433,-1.1927],[116.8374,-1.1834],[116.8413,-1.1812],[116.8418,-1.1841],[116.8461,-1.1833],[116.8461,-1.1813],[116.8488,-1.1816],[116.8496,-1.179],[116.837,-1.1672],[116.8336,-1.1664],[116.8382,-1.1626],[116.837,-1.1588],[116.8351,-1.1588],[116.8393,-1.1573],[116.8378,-1.1554],[116.8359,-1.1569],[116.8321,-1.1501],[116.8336,-1.1482],[116.8351,-1.1486],[116.837,-1.1432],[116.8423,-1.1364],[116.8427,-1.1303],[116.8507,-1.1121],[116.8587,-1.1052],[116.8613,-1.0957],[116.8712,-1.0885],[116.8746,-1.0821],[116.8916,-1.0604],[116.8975,-1.0631],[116.9005,-1.0623],[116.9028,-1.0634],[116.9039,-1.0714],[116.9081,-1.0809],[116.913,-1.0824],[116.9176,-1.0908],[116.9225,-1.0904],[116.9267,-1.0961],[116.9325,-1.0981],[116.9239,-1.1148],[116.9155,-1.1232],[116.9148,-1.1313],[116.9172,-1.1411],[116.9148,-1.1525],[116.9194,-1.1553],[116.9232,-1.1629],[116.9285,-1.168],[116.929,-1.1748],[116.9316,-1.1751],[116.9084,-1.2052],[116.907,-1.2036],[116.8889,-1.2137],[116.8871,-1.2179],[116.8823,-1.2217],[116.8685,-1.2264],[116.875,-1.2315]]]}},{"n":"Balikpapan Tengah","c":[116.8399,-1.2578],"g":{"type":"Polygon","coordinates":[[[116.8421,-1.2629],[116.8435,-1.2715],[116.8404,-1.273],[116.8387,-1.2722],[116.8367,-1.2751],[116.8365,-1.2713],[116.8327,-1.2712],[116.8356,-1.2686],[116.8311,-1.2588],[116.828,-1.2598],[116.8261,-1.2622],[116.8233,-1.2563],[116.8237,-1.2531],[116.818,-1.2564],[116.8147,-1.2566],[116.8149,-1.2552],[116.8135,-1.2548],[116.8131,-1.2567],[116.8136,-1.2527],[116.8156,-1.2523],[116.8141,-1.2514],[116.8159,-1.2497],[116.8145,-1.2502],[116.8145,-1.2494],[116.816,-1.2495],[116.8151,-1.2393],[116.8287,-1.2404],[116.8312,-1.2421],[116.8453,-1.2387],[116.8471,-1.2428],[116.85,-1.2401],[116.8555,-1.2429],[116.857,-1.2453],[116.8561,-1.2465],[116.862,-1.2534],[116.8565,-1.2519],[116.8577,-1.2541],[116.854,-1.2614],[116.8516,-1.2609],[116.85,-1.2626],[116.85,-1.2648],[116.8442,-1.262],[116.8421,-1.2629]]]}},{"n":"Balikpapan Barat","c":[116.7983,-1.1409],"g":{"type":"Polygon","coordinates":[[[116.8278,-1.2405],[116.8123,-1.2394],[116.7919,-1.2358],[116.7664,-1.2121],[116.7753,-1.1876],[116.7569,-1.1385],[116.7238,-1.1208],[116.7162,-1.1098],[116.7315,-1.0861],[116.7268,-1.0756],[116.7296,-1.0665],[116.7395,-1.0738],[116.742,-1.071],[116.7496,-1.0714],[116.7595,-1.0756],[116.7618,-1.071],[116.7654,-1.0703],[116.7709,-1.0601],[116.7732,-1.0456],[116.7761,-1.0407],[116.7821,-1.0396],[116.7867,-1.043],[116.7945,-1.0456],[116.8043,-1.0532],[116.8062,-1.0581],[116.8127,-1.0547],[116.8161,-1.0566],[116.8176,-1.0547],[116.823,-1.0555],[116.8256,-1.0524],[116.8336,-1.0501],[116.8372,-1.046],[116.8385,-1.0463],[116.8393,-1.049],[116.845,-1.049],[116.8465,-1.0532],[116.8553,-1.0551],[116.8606,-1.0585],[116.8678,-1.0593],[116.8819,-1.0555],[116.8842,-1.0558],[116.8876,-1.0596],[116.8916,-1.0604],[116.8746,-1.0821],[116.8712,-1.0885],[116.8613,-1.0957],[116.8587,-1.1052],[116.8507,-1.1121],[116.8427,-1.1303],[116.8423,-1.1364],[116.837,-1.1432],[116.8351,-1.1486],[116.8336,-1.1482],[116.8321,-1.1501],[116.8359,-1.1569],[116.8378,-1.1554],[116.8393,-1.1573],[116.8351,-1.1588],[116.837,-1.1588],[116.8382,-1.1626],[116.8336,-1.1664],[116.837,-1.1672],[116.8496,-1.179],[116.8488,-1.1816],[116.8461,-1.1813],[116.8461,-1.1833],[116.8418,-1.1841],[116.8413,-1.1812],[116.8374,-1.1834],[116.8433,-1.1927],[116.8434,-1.1949],[116.8419,-1.1957],[116.8427,-1.1991],[116.8387,-1.1983],[116.8375,-1.2003],[116.8416,-1.2076],[116.8366,-1.2069],[116.828,-1.2118],[116.8308,-1.2174],[116.8305,-1.2261],[116.8343,-1.2276],[116.8293,-1.2364],[116.8325,-1.2415],[116.8317,-1.242],[116.8298,-1.242],[116.8278,-1.2405]]]}}],"kel":[{"n":"Damai Bahagia","k":"Balikpapan Selatan","g":{"type":"Polygon","coordinates":[[[116.8781,-1.2745],[116.8623,-1.2768],[116.8562,-1.2753],[116.8596,-1.2719],[116.8591,-1.2703],[116.861,-1.2716],[116.8701,-1.2615],[116.8708,-1.2598],[116.8683,-1.2586],[116.8735,-1.2552],[116.874,-1.2585],[116.8724,-1.2579],[116.872,-1.2605],[116.8738,-1.2613],[116.8745,-1.2596],[116.8745,-1.2627],[116.8777,-1.2648],[116.8789,-1.2689],[116.8768,-1.2694],[116.8781,-1.2745]]]}},{"n":"Damai Baru","k":"Balikpapan Selatan","g":{"type":"Polygon","coordinates":[[[116.8735,-1.2385],[116.87,-1.2511],[116.8718,-1.2551],[116.8707,-1.2581],[116.8646,-1.2585],[116.864,-1.2536],[116.8561,-1.2465],[116.8735,-1.2385]]]}},{"n":"Gunung Bahagia","k":"Balikpapan Selatan","g":{"type":"Polygon","coordinates":[[[116.8717,-1.2447],[116.8757,-1.231],[116.8811,-1.2293],[116.8891,-1.231],[116.8882,-1.2391],[116.89,-1.2483],[116.8859,-1.248],[116.8807,-1.2424],[116.8793,-1.2431],[116.8801,-1.245],[116.8717,-1.2447]]]}},{"n":"Sepinggan","k":"Balikpapan Selatan","g":{"type":"Polygon","coordinates":[[[116.9237,-1.2564],[116.9172,-1.2596],[116.9053,-1.2593],[116.9041,-1.2525],[116.9073,-1.2416],[116.9061,-1.2346],[116.9001,-1.2234],[116.8949,-1.2233],[116.8963,-1.2165],[116.8939,-1.2114],[116.907,-1.2036],[116.9084,-1.2042],[116.9088,-1.2102],[116.9067,-1.2235],[116.9093,-1.2248],[116.9088,-1.2284],[116.9135,-1.233],[116.9214,-1.2344],[116.9229,-1.2398],[116.93,-1.2484],[116.9315,-1.2539],[116.9244,-1.2578],[116.9237,-1.2564]]]}},{"n":"Sepinggan Baru","k":"Balikpapan Selatan","g":{"type":"Polygon","coordinates":[[[116.9041,-1.2525],[116.9012,-1.2552],[116.8899,-1.2482],[116.8888,-1.2307],[116.8811,-1.2293],[116.875,-1.2316],[116.8685,-1.2264],[116.8852,-1.2201],[116.8889,-1.2137],[116.8939,-1.2114],[116.8963,-1.2165],[116.8949,-1.2233],[116.9001,-1.2234],[116.9061,-1.2346],[116.9073,-1.2416],[116.9041,-1.2525]]]}},{"n":"Sepinggan Raya","k":"Balikpapan Selatan","g":{"type":"Polygon","coordinates":[[[116.9041,-1.2525],[116.9053,-1.2593],[116.9172,-1.2596],[116.9237,-1.2564],[116.9244,-1.2578],[116.9142,-1.2627],[116.9071,-1.2635],[116.9059,-1.2673],[116.8993,-1.2705],[116.8821,-1.2761],[116.8813,-1.2743],[116.8876,-1.2623],[116.8914,-1.2621],[116.8881,-1.2484],[116.895,-1.2505],[116.9012,-1.2552],[116.9041,-1.2525]]]}},{"n":"Sungai Nangka","k":"Balikpapan Selatan","g":{"type":"Polygon","coordinates":[[[116.8814,-1.2447],[116.8882,-1.2484],[116.8914,-1.2621],[116.8876,-1.2623],[116.8813,-1.2743],[116.8726,-1.2759],[116.8781,-1.2745],[116.8768,-1.2694],[116.8789,-1.2689],[116.8777,-1.2648],[116.8745,-1.2627],[116.8745,-1.2596],[116.8738,-1.2613],[116.872,-1.2605],[116.8724,-1.2579],[116.874,-1.2585],[116.874,-1.2559],[116.872,-1.2571],[116.8704,-1.2494],[116.8717,-1.2447],[116.8801,-1.245],[116.8793,-1.2431],[116.8807,-1.2424],[116.8814,-1.2447]]]}},{"n":"Damai","k":"Balikpapan Kota","g":{"type":"Polygon","coordinates":[[[116.8565,-1.2519],[116.864,-1.2536],[116.8646,-1.2585],[116.8685,-1.2585],[116.8705,-1.261],[116.861,-1.2716],[116.8591,-1.2703],[116.8596,-1.2719],[116.8562,-1.2753],[116.8485,-1.2758],[116.8483,-1.2686],[116.851,-1.2665],[116.85,-1.2626],[116.854,-1.2614],[116.8577,-1.2541],[116.8565,-1.2519]]]}},{"n":"Klandasan Ilir","k":"Balikpapan Kota","g":{"type":"Polygon","coordinates":[[[116.8442,-1.262],[116.851,-1.2665],[116.8483,-1.2686],[116.8482,-1.2762],[116.8425,-1.2788],[116.8367,-1.2781],[116.8387,-1.2722],[116.8435,-1.2715],[116.8421,-1.2629],[116.8442,-1.262]]]}},{"n":"Klandasan Ulu","k":"Balikpapan Kota","g":{"type":"Polygon","coordinates":[[[116.8364,-1.2712],[116.8364,-1.2783],[116.821,-1.28],[116.825,-1.278],[116.8246,-1.273],[116.8364,-1.2712]]]}},{"n":"Prapatan","k":"Balikpapan Kota","g":{"type":"Polygon","coordinates":[[[116.8237,-1.2531],[116.8261,-1.2623],[116.824,-1.2638],[116.8244,-1.2668],[116.8195,-1.2769],[116.821,-1.28],[116.8108,-1.2821],[116.8056,-1.2719],[116.8115,-1.2675],[116.8106,-1.2667],[116.8109,-1.2664],[116.8119,-1.2674],[116.8121,-1.2632],[116.8141,-1.2617],[116.8124,-1.2615],[116.8129,-1.2591],[116.8141,-1.2615],[116.8162,-1.2588],[116.8147,-1.2566],[116.8237,-1.2531]]]}},{"n":"Telaga Sari","k":"Balikpapan Kota","g":{"type":"Polygon","coordinates":[[[116.8311,-1.2588],[116.8356,-1.2686],[116.8321,-1.2723],[116.8242,-1.2732],[116.825,-1.278],[116.82,-1.2791],[116.8218,-1.2698],[116.8249,-1.2653],[116.824,-1.2638],[116.828,-1.2598],[116.8311,-1.2588]]]}},{"n":"Lemaru","k":"Balikpapan Timur","g":{"type":"Polygon","coordinates":[[[117.0055,-1.1917],[117.0002,-1.2007],[116.984,-1.2109],[116.9716,-1.1977],[116.9746,-1.1967],[116.9543,-1.1797],[116.9502,-1.1816],[116.9499,-1.1858],[116.9476,-1.1874],[116.9478,-1.192],[116.9432,-1.193],[116.9448,-1.1829],[116.9401,-1.1853],[116.9392,-1.1813],[116.9362,-1.1825],[116.9358,-1.1795],[116.9386,-1.1781],[116.932,-1.1811],[116.9332,-1.1776],[116.932,-1.1744],[116.929,-1.1748],[116.9285,-1.168],[116.9232,-1.1629],[116.9194,-1.1553],[116.9148,-1.1525],[116.9172,-1.1411],[116.9148,-1.1313],[116.9155,-1.1232],[116.9194,-1.1199],[116.9292,-1.128],[116.9409,-1.132],[116.9541,-1.1551],[116.9465,-1.1599],[116.9483,-1.1616],[116.9827,-1.182],[116.9957,-1.186],[117.0055,-1.1917]]]}},{"n":"Manggar","k":"Balikpapan Timur","g":{"type":"Polygon","coordinates":[[[116.9308,-1.2529],[116.93,-1.2484],[116.9229,-1.2398],[116.9214,-1.2344],[116.9135,-1.233],[116.9088,-1.2284],[116.9093,-1.2248],[116.9067,-1.2228],[116.9084,-1.2052],[116.932,-1.1744],[116.9323,-1.1815],[116.9337,-1.1794],[116.9386,-1.1781],[116.9358,-1.1795],[116.9362,-1.1825],[116.9392,-1.1813],[116.9401,-1.1853],[116.9448,-1.1829],[116.9432,-1.193],[116.9478,-1.192],[116.9476,-1.1874],[116.9499,-1.1858],[116.9513,-1.1801],[116.955,-1.1801],[116.9536,-1.1855],[116.9595,-1.1885],[116.9601,-1.1908],[116.9576,-1.1908],[116.9557,-1.1943],[116.9513,-1.1944],[116.9553,-1.1985],[116.9613,-1.1964],[116.9634,-1.2002],[116.9606,-1.2027],[116.9564,-1.202],[116.9564,-1.2081],[116.962,-1.2115],[116.9633,-1.2176],[116.9696,-1.2145],[116.9714,-1.2164],[116.9635,-1.2224],[116.9671,-1.2275],[116.9534,-1.2364],[116.9355,-1.2519],[116.9308,-1.2529]]]}},{"n":"Manggar Baru","k":"Balikpapan Timur","g":{"type":"Polygon","coordinates":[[[116.9834,-1.2103],[116.9774,-1.2169],[116.9748,-1.2164],[116.9726,-1.2239],[116.9671,-1.2275],[116.9635,-1.2224],[116.9714,-1.2164],[116.9696,-1.2145],[116.9633,-1.2176],[116.962,-1.2115],[116.9564,-1.2081],[116.9564,-1.202],[116.9606,-1.2027],[116.9634,-1.2002],[116.9613,-1.1964],[116.9553,-1.1985],[116.9513,-1.1944],[116.9557,-1.1943],[116.9576,-1.1908],[116.9601,-1.1908],[116.9595,-1.1885],[116.9536,-1.1855],[116.9551,-1.1816],[116.9746,-1.1967],[116.9716,-1.1977],[116.9834,-1.2103]]]}},{"n":"Teritip","k":"Balikpapan Timur","g":{"type":"Polygon","coordinates":[[[117.0055,-1.1917],[116.9957,-1.186],[116.9827,-1.182],[116.9465,-1.1599],[116.9541,-1.1551],[116.9409,-1.132],[116.9292,-1.128],[116.9194,-1.1199],[116.9289,-1.1056],[116.934,-1.1083],[116.9405,-1.1073],[116.9507,-1.1092],[116.9575,-1.1129],[116.9635,-1.1209],[116.9687,-1.122],[116.9773,-1.1273],[116.9951,-1.1316],[117.0037,-1.1303],[117.0196,-1.1376],[117.0225,-1.1413],[117.017,-1.1533],[117.017,-1.1666],[117.0111,-1.184],[117.0055,-1.1917]]]}},{"n":"Batu Ampar","k":"Balikpapan Utara","g":{"type":"Polygon","coordinates":[[[116.8714,-1.2258],[116.8634,-1.2279],[116.8498,-1.2263],[116.8461,-1.228],[116.8428,-1.2241],[116.838,-1.2221],[116.8356,-1.215],[116.8298,-1.2105],[116.8366,-1.2069],[116.8416,-1.2076],[116.8441,-1.2009],[116.8627,-1.2125],[116.8714,-1.2258]]]}},{"n":"Graha Indah","k":"Balikpapan Utara","g":{"type":"Polygon","coordinates":[[[116.8499,-1.1815],[116.8521,-1.184],[116.8647,-1.1861],[116.8684,-1.189],[116.8812,-1.183],[116.882,-1.1915],[116.8873,-1.192],[116.891,-1.1967],[116.8948,-1.1967],[116.8982,-1.1999],[116.9037,-1.201],[116.9126,-1.2009],[116.9084,-1.2052],[116.907,-1.2036],[116.8889,-1.2137],[116.8852,-1.2201],[116.8714,-1.2258],[116.8595,-1.2098],[116.8441,-1.2009],[116.8415,-1.207],[116.8377,-1.2019],[116.8387,-1.1983],[116.8426,-1.1993],[116.8419,-1.1957],[116.8434,-1.1949],[116.8374,-1.1834],[116.8413,-1.1812],[116.8418,-1.1841],[116.8461,-1.1833],[116.8461,-1.1813],[116.8499,-1.1815]]]}},{"n":"Gunung Samarinda","k":"Balikpapan Utara","g":{"type":"Polygon","coordinates":[[[116.8652,-1.2272],[116.8623,-1.2301],[116.8583,-1.2311],[116.8553,-1.2428],[116.85,-1.2401],[116.8471,-1.2428],[116.8462,-1.2388],[116.84,-1.2391],[116.8404,-1.2275],[116.8652,-1.2272]]]}},{"n":"Gunung Samarinda Baru","k":"Balikpapan Utara","g":{"type":"Polygon","coordinates":[[[116.875,-1.2316],[116.8735,-1.2385],[116.857,-1.2453],[116.8553,-1.2428],[116.8596,-1.2301],[116.8685,-1.2264],[116.875,-1.2316]]]}},{"n":"Karang Joang","k":"Balikpapan Utara","g":{"type":"Polygon","coordinates":[[[116.8916,-1.0604],[116.9028,-1.0634],[116.9039,-1.0714],[116.9081,-1.0809],[116.913,-1.0824],[116.9176,-1.0908],[116.9225,-1.0904],[116.9267,-1.0961],[116.9325,-1.0981],[116.9239,-1.1148],[116.9155,-1.1232],[116.9148,-1.1313],[116.9172,-1.1411],[116.9148,-1.1525],[116.9194,-1.1553],[116.9232,-1.1629],[116.9285,-1.168],[116.929,-1.1748],[116.9316,-1.1751],[116.9281,-1.1787],[116.9267,-1.1811],[116.9129,-1.2008],[116.9122,-1.2013],[116.8982,-1.1999],[116.8948,-1.1967],[116.89,-1.1961],[116.8864,-1.1915],[116.882,-1.1915],[116.8812,-1.183],[116.8684,-1.189],[116.8647,-1.1861],[116.8521,-1.184],[116.849,-1.181],[116.8496,-1.179],[116.837,-1.1672],[116.8336,-1.1664],[116.8382,-1.1626],[116.837,-1.1588],[116.8351,-1.1588],[116.8393,-1.1573],[116.8378,-1.1554],[116.8359,-1.1569],[116.8321,-1.1501],[116.8351,-1.1486],[116.8423,-1.1364],[116.8427,-1.1303],[116.8507,-1.1121],[116.8587,-1.1052],[116.8613,-1.0957],[116.8712,-1.0885],[116.8916,-1.0604]]]}},{"n":"Muara Rapak","k":"Balikpapan Utara","g":{"type":"Polygon","coordinates":[[[116.8298,-1.2105],[116.8356,-1.215],[116.838,-1.2221],[116.8447,-1.2263],[116.8401,-1.228],[116.8399,-1.2402],[116.8351,-1.242],[116.8325,-1.2416],[116.8293,-1.2366],[116.8343,-1.2276],[116.8305,-1.2261],[116.8308,-1.2174],[116.828,-1.2118],[116.8298,-1.2105]]]}},{"n":"Gunung Sari Ilir","k":"Balikpapan Tengah","g":{"type":"Polygon","coordinates":[[[116.8332,-1.2619],[116.8421,-1.2629],[116.8435,-1.2715],[116.8387,-1.2722],[116.8367,-1.2751],[116.8365,-1.2713],[116.8327,-1.2712],[116.8356,-1.2686],[116.8332,-1.2619]]]}},{"n":"Gunung Sari Ulu","k":"Balikpapan Tengah","g":{"type":"Polygon","coordinates":[[[116.8486,-1.2497],[116.8577,-1.2541],[116.854,-1.2614],[116.85,-1.2626],[116.85,-1.2648],[116.8442,-1.262],[116.8398,-1.2627],[116.8384,-1.2546],[116.8435,-1.255],[116.8486,-1.2497]]]}},{"n":"Karang Jati","k":"Balikpapan Tengah","g":{"type":"Polygon","coordinates":[[[116.8369,-1.2513],[116.8396,-1.2619],[116.8355,-1.2605],[116.8332,-1.2626],[116.8306,-1.2595],[116.8361,-1.2548],[116.8334,-1.2537],[116.8369,-1.2513]]]}},{"n":"Karang Rejo","k":"Balikpapan Tengah","g":{"type":"Polygon","coordinates":[[[116.8471,-1.2428],[116.8446,-1.246],[116.8411,-1.2464],[116.8383,-1.2548],[116.8347,-1.2467],[116.8351,-1.242],[116.84,-1.2391],[116.8453,-1.2387],[116.8471,-1.2428]]]}},{"n":"Mekar Sari","k":"Balikpapan Tengah","g":{"type":"Polygon","coordinates":[[[116.8151,-1.2393],[116.8351,-1.2419],[116.8347,-1.2467],[116.8369,-1.2513],[116.8334,-1.2547],[116.836,-1.2552],[116.8261,-1.2622],[116.8233,-1.2563],[116.8237,-1.2531],[116.818,-1.2564],[116.8147,-1.2566],[116.8135,-1.2548],[116.8131,-1.2567],[116.8136,-1.2527],[116.8156,-1.2523],[116.8141,-1.2514],[116.8159,-1.2497],[116.8145,-1.2502],[116.8145,-1.2494],[116.816,-1.2495],[116.8151,-1.2393]]]}},{"n":"Sumber Rejo","k":"Balikpapan Tengah","g":{"type":"Polygon","coordinates":[[[116.857,-1.2453],[116.8561,-1.2465],[116.862,-1.2534],[116.8499,-1.2514],[116.8486,-1.2497],[116.8434,-1.2551],[116.8384,-1.2546],[116.8411,-1.2464],[116.8446,-1.246],[116.85,-1.2401],[116.857,-1.2453]]]}},{"n":"Baru Ilir","k":"Balikpapan Barat","g":{"type":"Polygon","coordinates":[[[116.8213,-1.2302],[116.8242,-1.2324],[116.8305,-1.2326],[116.8293,-1.2368],[116.8325,-1.2415],[116.8317,-1.242],[116.8298,-1.242],[116.825,-1.2347],[116.8187,-1.2344],[116.8191,-1.2309],[116.8213,-1.2302]]]}},{"n":"Baru Tengah","k":"Balikpapan Barat","g":{"type":"Polygon","coordinates":[[[116.822,-1.2212],[116.8233,-1.2261],[116.8191,-1.2309],[116.8168,-1.2393],[116.8123,-1.2393],[116.8098,-1.2321],[116.814,-1.231],[116.822,-1.2212]]]}},{"n":"Baru Ulu","k":"Balikpapan Barat","g":{"type":"Polygon","coordinates":[[[116.8096,-1.2314],[116.807,-1.22],[116.8089,-1.2181],[116.8196,-1.2164],[116.822,-1.2212],[116.814,-1.231],[116.8096,-1.2314]]]}},{"n":"Kariangau","k":"Balikpapan Barat","g":{"type":"Polygon","coordinates":[[[116.8916,-1.0604],[116.8712,-1.0885],[116.8613,-1.0957],[116.8587,-1.1052],[116.8507,-1.1121],[116.8427,-1.1303],[116.8423,-1.1364],[116.8351,-1.1486],[116.8321,-1.1501],[116.8359,-1.1569],[116.8378,-1.1554],[116.8393,-1.1573],[116.8351,-1.1588],[116.837,-1.1588],[116.8382,-1.1626],[116.8336,-1.1664],[116.837,-1.1672],[116.8496,-1.179],[116.8488,-1.1816],[116.8461,-1.1813],[116.8461,-1.1833],[116.8418,-1.1841],[116.8413,-1.1812],[116.8374,-1.1834],[116.8433,-1.1927],[116.8427,-1.1991],[116.8387,-1.1983],[116.8375,-1.2003],[116.8416,-1.2076],[116.8341,-1.2078],[116.8241,-1.2147],[116.8089,-1.2181],[116.807,-1.22],[116.8123,-1.2394],[116.7919,-1.2358],[116.7664,-1.2121],[116.7753,-1.1876],[116.7569,-1.1385],[116.7238,-1.1208],[116.7162,-1.1098],[116.7315,-1.0861],[116.7268,-1.0756],[116.7296,-1.0665],[116.7395,-1.0738],[116.742,-1.071],[116.7496,-1.0714],[116.7595,-1.0756],[116.7618,-1.071],[116.7654,-1.0703],[116.7709,-1.0601],[116.775,-1.0418],[116.7812,-1.0395],[116.8005,-1.0494],[116.8062,-1.0581],[116.8127,-1.0547],[116.8161,-1.0566],[116.8176,-1.0547],[116.823,-1.0555],[116.8256,-1.0524],[116.8336,-1.0501],[116.8372,-1.046],[116.8393,-1.049],[116.845,-1.049],[116.8465,-1.0532],[116.8553,-1.0551],[116.8606,-1.0585],[116.8678,-1.0593],[116.8819,-1.0555],[116.8916,-1.0604]]]}},{"n":"Marga Sari","k":"Balikpapan Barat","g":{"type":"Polygon","coordinates":[[[116.8253,-1.235],[116.8281,-1.2405],[116.8168,-1.2393],[116.8187,-1.2344],[116.8253,-1.235]]]}},{"n":"Margo Mulyo","k":"Balikpapan Barat","g":{"type":"Polygon","coordinates":[[[116.8305,-1.2261],[116.8343,-1.2276],[116.8306,-1.2325],[116.8219,-1.2311],[116.8234,-1.2258],[116.821,-1.2238],[116.8222,-1.2214],[116.8196,-1.2164],[116.829,-1.2125],[116.8313,-1.2207],[116.8305,-1.2261]]]}}]};
+const STD=true;
+if(STD){for(const e of document.querySelectorAll("[data-std]"))e.textContent=e.dataset.std;for(const e of document.querySelectorAll(".no-std"))e.hidden=true;$id("tMineWrap").hidden=true}
+function $id(i){return document.getElementById(i)}
+const ITEMS=[["medis","Limbah Medis",7500,35000,"kg","m",5],["lab","Limbah Laboratorium",7770,15000,"kg","b",5],["kimia","Limbah Kimia",12000,15000,"kg","b",10],["elektronik","Limbah Elektronik",10000,20000,"kg","b",10],["industri","Limbah Industri",2980,15000,"kg","b",25],["oli","Limbah Oli dan Minyak",2000,6000,"liter","b",20],["aluminium","Aluminium",9000,9000,"kg","d",10],["besi","Besi Bekas",3500,3500,"kg","d",25],["botol","Botol Plastik Bersih",3000,3000,"kg","d",10],["kardus","Kardus",2000,2000,"kg","d",20],["kertas","Kertas",1500,1500,"kg","d",20],["plastik","Plastik Campuran",1500,1500,"kg","d",20],["jelantah","Minyak Jelantah",7000,7000,"liter","d",10]].map(([k,n,lo,hi,u,g,min])=>({k,n,lo,hi,u,g,min,p0:(lo+hi)/2}));
+const GN={m:"Limbah medis",b:"Limbah B3 lainnya",d:"Daur ulang"};
+const KEC=GEO.kec.map(k=>k.n);
+const S=["Pesanan diterima","Dijadwalkan","Dijemput petugas","Dalam pengangkutan","Diterima fasilitas pengolah","Pemusnahan selesai"];
+const DEFPK=[{n:"Banner beranda",p:750000,d:"Tampil di halaman utama yang dibuka setiap pemesan."},{n:"Mitra unggulan",p:400000,d:"Tampil di daftar mitra dan halaman harga."},{n:"Sponsor panduan",p:300000,d:"Nama dan kontak mitra di bagian panduan limbah B3."}];
+const DEF={wa:"082254816558",kom:15,items:{},pk:DEFPK};
+const RX=/^B3-\d{4}-\d{5}$/;
+const nf=new Intl.NumberFormat("id-ID");
+const rp=v=>"Rp "+nf.format(Math.round(+v||0));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const now=new Date();const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;const thisMon=today.slice(0,7);
+const MN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const fD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));return m?`${+m[3]} ${MN[m[2]-1]} ${m[1]}`:"-"};
+const fM=s=>{const m=/^(\d{4})-(\d{2})$/.exec(String(s||""));return m?`${["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"][m[2]-1]} ${m[1]}`:"-"};
+const fT=ms=>typeof ms==="number"?new Date(ms).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+const monOf=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+const addMon=(m,n)=>{let [y,mo]=m.split("-").map(Number);mo+=n;while(mo>12){mo-=12;y++}while(mo<1){mo+=12;y--}return `${y}-${pad(mo)}`};
+const ago=ms=>{if(typeof ms!=="number")return "";const m=Math.round((Date.now()-ms)/60000);return m<1?"baru saja":m<60?`${m} menit lalu`:m<1440?`${Math.round(m/60)} jam lalu`:fT(ms)};
+const waNum=s=>{let d=String(s||"").replace(/\D/g,"");if(d.startsWith("0"))d="62"+d.slice(1);else if(d.startsWith("8"))d="62"+d;return d};
+const waLink=(num,text)=>`https://wa.me/${waNum(num)}?text=${encodeURIComponent(text)}`;
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||""))?u:"";
+
+/* ---------- state ---------- */
+let db=null,user=null,dl=null,uid=null,admin=false,mode="loading",mineReady=false;
+let mine=[],all={},stat={},fleet={},ads={},conf={},mitra={};
+let cur="",oTab="menunggu",pickId=null;
+const C=()=>({...DEF,...conf,pk:Array.isArray(conf.pk)&&conf.pk.length?conf.pk:DEFPK});
+const items=()=>{const o=C().items||{};return ITEMS.map(x=>{const c=o[x.k]||{};return {...x,p:+c.p>0?+c.p:x.p0,min:+c.min>=0&&c.min!==undefined&&c.min!==""?+c.min:x.min}})};
+const itemOf=k=>items().find(x=>x.k===k);
+const kom=()=>{const v=+C().kom;return v>=0&&v<=50?v:15};
+const okO=o=>o&&typeof o==="object"&&RX.test(o.c);
+const allOrders=()=>{const m=new Map();for(const l of Object.values(all))for(const o of l)if(okO(o))m.set(o.c,o);for(const o of mine)if(okO(o))m.set(o.c,o);return [...m.values()]};
+const findO=c=>allOrders().find(o=>o.c===c);
+const stOf=c=>{const s=stat[c];return !s?"menunggu":s.st==="ditolak"?"ditolak":(+s.s>=5?"selesai":"diproses")};
+const stepOf=c=>{const s=stat[c];return s&&s.st!=="ditolak"?Math.max(0,Math.min(5,+s.s||0)):-1};
+const pill=c=>{const s=stat[c];if(!s)return `<span class="pill wait">Menunggu konfirmasi</span>`;if(s.st==="ditolak")return `<span class="pill no">Ditolak</span>`;const i=stepOf(c);return `<span class="pill ${i>=5?"done":""}">${S[i]}</span>`};
+const billed=(it,v)=>Math.max(+v||0,it?it.min:0);
+const adActive=(a,m)=>a&&a.on!==false&&/^\d{4}-\d{2}$/.test(a.mulai)&&a.mulai<=m&&m<addMon(a.mulai,Math.max(1,+a.dur||1));
+const fleetList=()=>Object.values(fleet).filter(f=>f&&typeof f==="object"&&f.id);
+
+/* ---------- map ---------- */
+const B=(()=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;const w=p=>{if(typeof p[0]==="number"){a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])}else p.forEach(w)};GEO.kec.forEach(k=>w(k.g.coordinates));return {x0:a,x1:b,y0:c,y1:d}})();
+const maps=new Map();
+function proj(W,H){const pd=W<520?10:18;const dx=B.x1-B.x0,dy=B.y1-B.y0;const k=Math.min((W-2*pd)/dx,(H-2*pd)/dy);const ox=(W-dx*k)/2,oy=(H-dy*k)/2;return {k,ox,oy,x:l=>ox+(l-B.x0)*k,y:l=>oy+(B.y1-l)*k,inv:(px,py)=>[B.x0+(px-ox)/k,B.y1-(py-oy)/k]}}
+function pathOf(g,P){const polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;let s="";for(const poly of polys)for(const ring of poly){s+=ring.map((p,i)=>(i?"L":"M")+P.x(p[0]).toFixed(1)+" "+P.y(p[1]).toFixed(1)).join("")+"Z"}return s}
+function drawMap(id){const m=maps.get(id);if(!m)return;const svg=m.el.querySelector("svg");const W=m.el.clientWidth,H=m.el.clientHeight;if(!W||!H)return;const P=proj(W,H);m.P=P;const o=m.opts();
+let s=`<rect width="${W}" height="${H}" fill="var(--sea)"/>`;
+for(const k of GEO.kec){const hi=o.hi===k.n;s+=`<path d="${pathOf(k.g,P)}" fill="${hi?"color-mix(in srgb,var(--lime) 45%,var(--land))":"var(--land)"}" stroke="var(--gi)" stroke-width="${hi?2:1.2}" stroke-linejoin="round"/>`}
+for(const v of GEO.kel)s+=`<path d="${pathOf(v.g,P)}" fill="none" stroke="var(--line)" stroke-width=".7"/>`;
+const NUD={"Balikpapan Kota":[-10,10],"Balikpapan Tengah":[10,-8]};
+for(const k of GEO.kec){const nm=k.n.replace("Balikpapan ","");const d=NUD[k.n]||[0,0];s+=`<text x="${(P.x(k.c[0])+d[0]).toFixed(1)}" y="${(P.y(k.c[1])+d[1]).toFixed(1)}" text-anchor="middle" font-size="${W<560?11:13}" font-weight="700" fill="var(--mut)" style="paint-order:stroke;stroke:var(--land);stroke-width:4px">${esc(nm)}</text>`}
+const sea=(t,lng,lat,a)=>`<text x="${P.x(lng).toFixed(0)}" y="${P.y(lat).toFixed(0)}" text-anchor="${a}" font-size="12" font-style="italic" fill="color-mix(in srgb,var(--mut) 75%,var(--sea))" style="paint-order:stroke;stroke:var(--sea);stroke-width:4px">${t}</text>`;
+s+=sea("Teluk Balikpapan",116.72,-1.252,"start")+sea("Selat Makassar",116.955,-1.272,"middle");
+for(const t of o.trucks||[]){if(typeof t.lat!=="number"||typeof t.lng!=="number")continue;const x=P.x(t.lng),y=P.y(t.lat);const sel=t.sel;s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${sel?15:12}" fill="${t.busy?"var(--lime)":"var(--card)"}" stroke="var(--g)" stroke-width="${sel?3:2}"/><use href="#ic-truck" x="-8" y="-8" width="16" height="16" style="color:#0e5a36"/><text x="16" y="4" font-size="12" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--land);stroke-width:4px">${esc(t.label)}</text></g>`}
+svg.innerHTML=s}
+function regMap(id,opts,onClick){const el=$(id);if(!el||maps.has(id))return;const m={el,opts};maps.set(id,m);const ro=new ResizeObserver(()=>drawMap(id));ro.observe(el);m.ro=ro;if(onClick)el.addEventListener("click",e=>{if(!m.P)return;const r=el.getBoundingClientRect();onClick(...m.P.inv(e.clientX-r.left,e.clientY-r.top))});}
+const truckMarks=(filter)=>fleetList().filter(filter||(()=>true)).map(f=>({lat:f.lat,lng:f.lng,label:f.pl||"Armada",busy:f.st==="Bertugas",sel:f.id===pickId}));
+regMap("heroMap",()=>({trucks:truckMarks()}));
+regMap("dashMap",()=>({trucks:truckMarks()}));
+regMap("fleetMap",()=>({trucks:truckMarks()}),async(lng,lat)=>{if(!pickId||!db)return;const f=fleet[pickId];if(!f)return;try{await db.doc("fleet/"+pickId).update({lat:+lat.toFixed(5),lng:+lng.toFixed(5),upd:Date.now()});}catch(e){$("pickHint").textContent="Gagal menyimpan posisi. Coba lagi."}});
+const redrawMaps=()=>{for(const id of maps.keys())drawMap(id)};
+
+/* ---------- WhatsApp links ---------- */
+function syncWa(){const n=C().wa;for(const a of document.querySelectorAll("[data-wa]"))a.href=waLink(n,a.dataset.wa);for(const s of document.querySelectorAll(".waNum"))s.textContent=n;}
+
+/* ---------- public: prices ---------- */
+function renderPrices(){
+const it=items();const g=k=>it.filter(x=>x.g===k);
+$("grp3").innerHTML=["m","b","d"].map(k=>{const l=g(k);const ps=l.map(x=>x.p),mins=l.map(x=>`${x.min} ${x.u}`);const lo=Math.min(...ps),hi=Math.max(...ps);
+return `<div class="card"><h3>${GN[k]}</h3><div class="big num">${lo===hi?rp(lo):rp(lo)+"–"+nf.format(hi)}</div><span class="sm mut">per ${l.every(x=>x.u==="kg")?"kg":"kg / liter"}, minimal angkut ${l.length===1?mins[0]:Math.min(...l.map(x=>x.min))+"–"+Math.max(...l.map(x=>x.min))+" kg/l"}</span><ul>${l.map(x=>`<li>${esc(x.n)}</li>`).join("")}</ul></div>`}).join("");
+$("ptab").innerHTML=["m","b","d"].map(k=>`<tr class="grp"><td colspan="5">${GN[k]}</td></tr>`+g(k).map(x=>`<tr><td>${esc(x.n)}</td><td class="old num">${x.lo===x.hi?rp(x.lo):rp(x.lo)+" – "+nf.format(x.hi)}</td><td class="fix num">${rp(x.p)} /${x.u}</td><td class="nw">${nf.format(x.min)} ${x.u}</td><td class="r"><button class="btn alt sm" type="button" data-oi="${x.k}">Pesan</button></td></tr>`).join("")).join("");
+const opts=it.map(x=>`<option value="${x.k}">${esc(x.n)} (${rp(x.p)}/${x.u})</option>`).join("");
+for(const id of ["eItem","oItem"]){const v=$(id).value;$(id).innerHTML=opts;if(v)$(id).value=v}
+est();kcalc();
+}
+function est(){const x=itemOf($("eItem").value)||items()[0];const v=Math.max(0,parseFloat($("eVol").value)||0);const b=billed(x,v);$("eTot").textContent=rp(x.p*b);$("eP").textContent=`${rp(x.p)} /${x.u}`;$("eB").textContent=`${nf.format(b)} ${x.u}`;$("eHint").textContent=v<x.min?`Di bawah minimal angkut ${x.min} ${x.u}, jadi ditagih tarif minimal.`:`Minimal angkut ${x.min} ${x.u}.`;return {x,v}}
+$("ef").addEventListener("input",est);$("ef").addEventListener("submit",e=>e.preventDefault());
+$("eOrder").addEventListener("click",()=>{const {x,v}=est();openOrder(x.k,v)});
+function kcalc(){
+const t=$("kType").value;$("kNl").textContent=t==="rs"?"Tempat tidur terisi":t==="lab"?"Limbah per minggu (kg)":"Pasien per hari";
+const n=Math.max(0,parseFloat($("kN").value)||0);const rate={rj:0.0075,ri:0.06047,rs:0.68,lab:12/7}[t];
+const ov=parseFloat($("kOver").value);const day=ov>0?ov:(t==="lab"?n/7:n*rate);
+const cold=$("kCold").checked;const max=cold?90:2;const md=itemOf("medis");const min=md.min;
+let iv,per;if(day<=0){$("kInt").textContent="-";return}
+const need=Math.ceil(min/day);iv=Math.max(1,Math.min(max,need));per=day*iv;
+const cost=md.p*Math.max(per,min);const trips=30/iv;
+$("kInt").textContent=iv===1?"Setiap hari":`Setiap ${iv} hari`;$("kDay").textContent=`${nf.format(+day.toFixed(2))} kg/hari`;$("kMax").textContent=`${max} hari${cold?" (≤0°C)":" (>0°C)"}`;$("kPer").textContent=`${nf.format(+per.toFixed(1))} kg`;$("kCost").textContent=rp(cost);$("kMon").textContent=rp(cost*trips);
+$("kNote").textContent=need>max?`Timbulan belum mencapai minimal ${min} kg dalam ${max} hari, jadi setiap jemput dikenai tarif minimal. ${cold?"":"Penyimpanan ≤0°C memungkinkan limbah dikumpulkan hingga 90 hari sehingga jemput lebih jarang."}`:`Limbah terkumpul mencapai minimal ${min} kg sebelum batas simpan ${max} hari.`;
+}
+$("kf").addEventListener("input",kcalc);$("kType").addEventListener("change",()=>{$("kN").value={rj:60,ri:40,rs:50,lab:12}[$("kType").value];kcalc()});$("kf").addEventListener("submit",e=>e.preventDefault());
+
+/* ---------- public: ads ---------- */
+function adCard(a){const w=a.wa?`<a href="${esc(waLink(a.wa,"Halo "+a.m+", saya melihat iklan Anda di B3-Care."))}" target="_blank" rel="noopener">Hubungi lewat WhatsApp</a>`:"";const u=safeUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">Kunjungi situs</a>`:"";return `<div class="card ad"><span class="tag">Iklan · ${esc(a.kat||"Mitra")}</span><h4>${esc(a.m)}</h4><p class="sm mut" style="margin:0">${esc(a.tag)}</p>${w}${u}</div>`}
+function renderAds(){const act=Object.values(ads).filter(a=>adActive(a,thisMon));
+$("sponsorBand").hidden=!act.length;$("adsHome").innerHTML=act.slice(0,6).map(adCard).join("");
+$("adsAll").innerHTML=act.length?act.map(adCard).join(""):`<div class="card empty">Belum ada mitra yang tampil. Slot iklan masih tersedia.</div>`;
+$("pkList").innerHTML=C().pk.map(p=>`<div class="card"><h3>${esc(p.n)}</h3><div class="pr num">${rp(p.p)} <small>/ bulan</small></div><p class="sm mut" style="margin:0">${esc(p.d||"")}</p><a class="btn alt sm" style="margin-top:auto;align-self:flex-start" href="${esc(waLink(C().wa,"Halo B3-Care, saya tertarik paket iklan "+p.n+"."))}" target="_blank" rel="noopener">Ajukan lewat WhatsApp</a></div>`).join("");
+}
+
+/* ---------- tracking ---------- */
+function track(raw){
+const k=String(raw||"").trim().toUpperCase();cur=k;const out=$("tRes");if(!k)return;
+if(STD){out.innerHTML=`<div class="card mf"><div class="top2"><span class="code">${esc(k)}</span>${RX.test(k)?"":`<span class="pill wait">Periksa format kode</span>`}</div><div style="padding:16px 18px;display:grid;gap:12px"><p class="mut" style="margin:0">Admin akan membalas dengan status terbaru, jadwal jemput, dan posisi armada.</p><a class="btn" style="justify-self:start" href="${esc(waLink(C().wa,"Halo B3-Care, mohon info status pengangkutan dengan kode "+k+"."))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-chat"/></svg>Tanyakan status lewat WhatsApp</a></div></div>`;return}
+const s=stat[k],o=findO(k);
+if(!s&&!o){out.innerHTML=`<div class="card mf"><div class="top2"><span class="code">${esc(k)}</span><span class="pill no">Tidak ditemukan</span></div><div style="padding:16px 18px" class="mut">${mode==="ok"?"Kode tidak ditemukan, atau pesanan belum dikonfirmasi admin. Periksa kembali kode pada pesan konfirmasi.":"Database belum terhubung. Buka halaman ini dengan akun Claude yang sudah masuk, atau tanyakan status lewat WhatsApp."}</div></div>`;return}
+const it=itemOf(o?.k)||null;const w=o?o.w:s.w,v=o?`${nf.format(+o.v||0)} ${o.u}`:s.v;const n=stepOf(k)+1;const tm=Array.isArray(s?.tm)?s.tm:[];
+const tr=s?.tr&&fleet[s.tr];const showTruck=tr&&n>=2&&n<=4&&typeof tr.lat==="number";
+const tl=S.map((x,i)=>`<li class="${i<n-1?"ok":i===n-1?"now":"no"}"><span>${x}</span><time>${esc(fT(tm[i]))}</time></li>`).join("");
+const extra=!s?`<div class="note" style="margin:0 18px 14px">Pesanan sudah masuk dan menunggu konfirmasi admin.</div>`:s.st==="ditolak"?`<div class="note warn" style="margin:0 18px 14px"><b>Alasan penolakan:</b> ${esc(s.r||"-")}</div>`:"";
+const kc=o?.kc||s?.kc||"";
+out.innerHTML=`<div class="card mf"><div class="top2"><span class="code">${esc(k)}</span>${pill(k)}</div><div class="kv"><div><span>Jenis limbah</span><b>${esc(w)}</b></div><div><span>Berat</span><b>${esc(v)}</b></div><div><span>Jadwal jemput</span><b>${esc(s?.j?fD(s.j):o?fD(o.d)+" (diminta)":"-")}</b></div><div><span>Kecamatan</span><b>${esc(kc||"-")}</b></div>${s?.mt&&mitra[s.mt]?`<div style="grid-column:1/-1;border-right:0"><span>Diangkut oleh mitra berizin</span><b>${esc(mitra[s.mt].nm)} <span class="mut">(izin ${esc(mitra[s.mt].iz||"-")})</span></b></div>`:""}${showTruck?`<div><span>Armada</span><b>${esc(tr.pl)}</b></div><div><span>Posisi diperbarui</span><b>${esc(ago(tr.upd))}</b></div>`:""}</div>${extra}<ol class="tl">${tl}</ol><div class="map sm" id="trackMap"><svg role="img" aria-label="Peta posisi armada"></svg></div><div class="ft" style="padding:10px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)"><span>${showTruck?"Posisi armada diperbarui petugas.":"Area penjemputan disorot di peta."}</span>${showTruck?`<a href="https://www.google.com/maps?q=${tr.lat},${tr.lng}" target="_blank" rel="noopener" style="color:var(--gi);font-weight:600">Buka di Google Maps</a>`:""}</div></div>`;
+{const om=maps.get("trackMap");if(om)om.ro.disconnect();maps.delete("trackMap")}regMap("trackMap",()=>({hi:kc,trucks:showTruck?[{lat:tr.lat,lng:tr.lng,label:tr.pl,busy:true}]:[]}));
+}
+function orderItem(o){return `<button class="oi" type="button" data-c="${esc(o.c)}"><b>${esc(o.c)}</b>${pill(o.c)}<span>${esc(o.w)}, ${esc(nf.format(+o.v||0))} ${esc(o.u)} · ${esc(o.kc||"")}</span><span>${esc(fD(o.d))}</span></button>`}
+function renderUser(){
+const l=mine.filter(okO).slice().sort((a,b)=>(b.t||0)-(a.t||0));
+$("tMineWrap").hidden=!l.length;$("tMine").innerHTML=l.slice(0,5).map(orderItem).join("");
+$("uCount").textContent=l.length?`${l.length} pesanan`:"";
+$("uList").innerHTML=l.length?l.map(orderItem).join(""):`<div class="empty">${mode==="ok"?"Belum ada pesanan dari akun ini.":"Riwayat tampil setelah database terhubung."}</div>`;
+const months=[...new Set([thisMon,...l.map(o=>monOf(o.t||Date.now()))])].sort().reverse();const sel=$("uMonth").value||thisMon;
+$("uMonth").innerHTML=months.map(m=>`<option value="${m}" ${m===sel?"selected":""}>${fM(m)}</option>`).join("");
+const rows=userRep(sel);
+$("uRep").innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>Jenis limbah</th><th class="r">Berat</th><th class="r">Biaya</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="r nw num">${nf.format(+r.v.toFixed(1))} ${esc(r.u)}</td><td class="r nw num">${rp(r.e)}</td></tr>`).join("")}<tr><td><b>Total</b></td><td></td><td class="r nw num"><b>${rp(rows.reduce((a,r)=>a+r.e,0))}</b></td></tr></tbody></table></div><p class="sm mut" style="margin:10px 0 0">Hanya pesanan yang diterima admin. Pesanan selesai: ${rows.reduce((a,r)=>a+r.done,0)}.</p>`:`<div class="empty">Belum ada pesanan diterima pada bulan ini.</div>`;
+}
+function userRep(m){const map={};for(const o of mine.filter(okO)){if(monOf(o.t||0)!==m||stOf(o.c)==="menunggu"||stOf(o.c)==="ditolak")continue;const r=map[o.w]||(map[o.w]={n:o.w,u:o.u,v:0,e:0,done:0});r.v+=+stat[o.c]?.bw>0?+stat[o.c].bw:(+o.v||0);r.e+=valOf(o);if(stOf(o.c)==="selesai")r.done++}return Object.values(map)}
+const userCsv=m=>{const l=mine.filter(okO).filter(o=>monOf(o.t||0)===m);return [["Kode","Tanggal pesan","Jenis limbah","Berat perkiraan","Berat timbang","Satuan","Kecamatan","Status","Pembayaran","Biaya (Rp)"],...l.map(o=>[o.c,fT(o.t),o.w,o.v,+stat[o.c]?.bw>0?stat[o.c].bw:"",o.u,o.kc||"",stOf(o.c),stat[o.c]?.pay==="lunas"?"Lunas":"Belum",Math.round(valOf(o))])].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n")};
+$("uMonth").addEventListener("change",renderUser);
+$("uDl").addEventListener("click",e=>saveCsv(`laporan-limbah-${$("uMonth").value}.csv`,userCsv($("uMonth").value),e.currentTarget));
+$("uCopy").addEventListener("click",e=>copy(userCsv($("uMonth").value),e.currentTarget));
+function renderAcc(){
+const msg={loading:"Menghubungkan ke database…",slow:"Database belum bisa dijangkau. Data mungkin belum terbaru.",off:"Database aktif saat halaman dibuka lewat Claude dengan akun yang sudah masuk. Tanpa itu, pesanan tetap bisa dikirim lewat WhatsApp.",ok:admin?"Anda masuk sebagai admin. Kelola semua pesanan di Portal admin.":"Terhubung. Pesanan yang dikirim dari akun ini tersimpan di sini.",err:"Koneksi ke database terputus. Muat ulang halaman nanti."}[mode];
+for(const id of ["tAcc","uAcc"]){const t=$(id);t.textContent=msg;t.className="note"+(mode==="ok"?"":" warn")}
+const fl=fleetList();$("fleetPill").textContent=fl.length?`${fl.filter(f=>f.st==="Bertugas").length} bertugas dari ${fl.length} armada`:mode==="ok"?"Belum ada armada terdaftar":"Armada: belum terhubung";
+}
+
+/* ---------- admin ---------- */
+function gate(){const g=$("aGate"),v=$("aViews");if(admin){g.hidden=true;v.hidden=false;return true}g.hidden=false;v.hidden=true;g.innerHTML=mode==="loading"?"Memeriksa akses…":`Portal admin hanya untuk pemilik halaman dan petugas yang diberi akses Editor. <a href="#beranda">Kembali ke web pengguna</a>.`;return false}
+function kpis(){const os=allOrders();const c={menunggu:0,diproses:0,selesai:0,ditolak:0};for(const o of os)c[stOf(o.c)]++;return {os,c}}
+const mitraList=()=>Object.values(mitra).filter(x=>x&&typeof x==="object"&&x.id);
+const mExp=x=>/^\d{4}-\d{2}-\d{2}$/.test(x.exp||"")&&x.exp<today;
+const mSoon=x=>/^\d{4}-\d{2}-\d{2}$/.test(x.exp||"")&&!mExp(x)&&(new Date(x.exp)-new Date(today))/864e5<=60;
+const mOk=x=>x&&x.on!==false&&!mExp(x);
+const priceOf=o=>+o.p>0?+o.p:(itemOf(o.k)?.p||0);
+const minOf=o=>o.mn!==undefined&&o.mn!==""?+o.mn:(itemOf(o.k)?.min||0);
+const valOf=o=>{const s=stat[o.c];return s&&+s.bw>0?priceOf(o)*Math.max(+s.bw,minOf(o)):(+o.e||0)};
+function revOf(m){const os=allOrders().filter(o=>monOf(o.t||0)===m&&stat[o.c]&&stat[o.c].st!=="ditolak");const gmv=os.reduce((a,o)=>a+valOf(o),0);const paid=os.filter(o=>stat[o.c].pay==="lunas").reduce((a,o)=>a+valOf(o),0);const k=gmv*kom()/100;const al=Object.values(ads).filter(a=>adActive(a,m));const ad=al.reduce((a,x)=>a+(+x.nom||0),0);return {os,gmv,paid,k,mt:gmv-k,ad,al,tot:k+ad}}
+function renderDash(){if(!gate())return;const {os,c}=kpis();const r=revOf(thisMon);
+$("aToday").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("aKpi").innerHTML=[["Menunggu konfirmasi",c.menunggu,"pesanan baru"],["Sedang diproses",c.diproses,"dijadwalkan sampai diterima pengolah"],["Selesai",c.selesai,"total semua waktu"],["Pendapatan "+fM(thisMon).split(" ")[0],rp(r.tot),`komisi ${rp(r.k)} + iklan ${rp(r.ad)}`]].map(([a,b,d])=>`<div class="card"><span>${a}</span><b class="num">${b}</b><small>${d}</small></div>`).join("");
+const todo=os.filter(o=>stOf(o.c)!=="selesai"&&stOf(o.c)!=="ditolak").sort((a,b)=>(a.t||0)-(b.t||0)).slice(0,6);
+$("aTodo").innerHTML=todo.length?todo.map(o=>`<a class="oi" href="#admin-pesanan" style="text-decoration:none"><b>${esc(o.c)} · ${esc(o.i)}</b>${pill(o.c)}<span>${esc(o.w)}, ${esc(nf.format(+o.v||0))} ${esc(o.u)} · ${esc(o.kc||"")}</span><span>${esc(fD(stat[o.c]?.j||o.d))}</span></a>`).join(""):`<div class="empty">Tidak ada pesanan yang perlu ditindaklanjuti.</div>`;
+const warn=mitraList().filter(x=>mExp(x)||mSoon(x));
+$("aWarn").hidden=!warn.length;$("aWarn").innerHTML=warn.length?`Izin mitra perlu diperhatikan: ${warn.map(x=>`<b>${esc(x.nm)}</b> (${mExp(x)?"habis":"berakhir"} ${esc(fD(x.exp))})`).join(", ")}. <a href="#admin-mitra">Buka Mitra berizin</a>.`:"";
+$("sbWait").hidden=!c.menunggu;$("sbWait").textContent=c.menunggu;
+}
+const mOpt=(k,sel)=>{const l=mitraList().filter(x=>(mOk(x)&&(!Array.isArray(x.ks)||!x.ks.length||x.ks.includes(k)))||x.id===sel);return `<option value="">Pilih mitra</option>`+l.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?"selected":""}>${esc(x.nm)}${mOk(x)?"":" (izin habis/nonaktif)"}</option>`).join("")};
+const fOpt=(sel,mt)=>`<option value="">Belum ditentukan</option>`+fleetList().filter(f=>!mt||!f.mt||f.mt===mt||f.id===sel).map(f=>`<option value="${esc(f.id)}" ${f.id===sel?"selected":""}>${esc(f.pl)} · ${esc(f.sp)}</option>`).join("");
+function renderOrders(){if(!gate())return;const {os,c}=kpis();
+const T=[["menunggu","Menunggu"],["diproses","Diproses"],["selesai","Selesai"],["ditolak","Ditolak"],["semua","Semua"]];
+$("oTabs").innerHTML=T.map(([k,l])=>`<button type="button" data-t="${k}" class="${oTab===k?"on":""}">${l}<b>${k==="semua"?os.length:c[k]}</b></button>`).join("");
+if(document.activeElement&&document.activeElement.closest("#oList input"))return;
+const q=$("oQ").value.trim().toLowerCase();
+const l=os.filter(o=>(oTab==="semua"||stOf(o.c)===oTab)&&(!q||[o.c,o.i,o.w,o.kc,o.a,mitra[stat[o.c]?.mt]?.nm].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.t||0)-(a.t||0));
+$("oNoMitra").hidden=mitraList().some(mOk);
+if(!l.length){$("oList").innerHTML=`<div class="card empty">${os.length?"Tidak ada pesanan di daftar ini.":"Belum ada pesanan. Pesanan dari pengguna atau yang Anda tambahkan manual akan muncul di sini."}</div>`;return}
+$("oList").innerHTML=l.map(o=>{const s=stat[o.c],st=stOf(o.c),i=stepOf(o.c);let ac="";const mt=s?.mt&&mitra[s.mt];const val=valOf(o);
+const chat=(txt)=>o.h?`<a class="btn alt sm" href="${esc(waLink(o.h,txt))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-chat"/></svg>Chat pemesan</a>`:"";
+const chatM=mt&&mt.wa?`<a class="btn alt sm" href="${esc(waLink(mt.wa,`Penugasan B3-Care ${o.c}: ${o.w} ${nf.format(+o.v||0)} ${o.u}, ${o.a}, ${o.kc||""}. Jadwal jemput ${fD(s.j)}. Pemesan ${o.i} (${o.h}). Mohon konfirmasi armada.`))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-chat"/></svg>Chat mitra</a>`:"";
+if(st==="menunggu")ac=`<div class="g"><div><label>Tanggal jemput</label><input type="date" data-f="j" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(o.d)?o.d:today)}"></div><div><label>Mitra pengangkut</label><select data-f="mt" data-flt>${mOpt(o.k,"")}</select></div><div><label>Armada</label><select data-f="tr">${fOpt("","")}</select></div><button class="btn sm" type="button" data-act="ok">Terima</button></div><div class="g"><div><label>Alasan menolak</label><input data-f="r" placeholder="Mis. di luar area layanan"></div><button class="btn sm red" type="button" data-act="no">Tolak</button></div>${chat(`Halo ${o.i}, pesanan B3-Care ${o.c} sudah kami terima dan sedang diperiksa.`)}`;
+else if(st==="ditolak")ac=`<span style="flex:1 1 100%"><b>Alasan:</b> ${esc(s.r||"-")}</span><button class="btn alt sm" type="button" data-act="undo">Batalkan penolakan</button>${chat(`Halo ${o.i}, mohon maaf pesanan B3-Care ${o.c} belum dapat kami layani. Alasan: ${s.r||"-"}.`)}`;
+else ac=`<div class="g" style="align-items:center;flex-basis:100%"><span class="prog">${S.map((x,k)=>`<i class="${k<i?"ok":k===i?"now":""}" title="${x}"></i>`).join("")}</span><span class="sm"><b>${S[i]}</b>, jemput ${esc(fD(s.j))}</span>${s.pay==="lunas"?`<span class="pill done">Lunas</span>`:`<span class="pill wait">Belum bayar</span>`}</div><div class="g"><div><label>Mitra</label><select data-f="mt" data-chg="mt">${mOpt(o.k,s.mt||"")}</select></div><div><label>Armada</label><select data-f="tr" data-chg="tr">${fOpt(s.tr||"",s.mt||"")}</select></div></div>${i>=2?`<div class="g"><div><label>Berat ditimbang (${esc(o.u)})</label><input type="number" min="0" step="0.1" data-f="bw" value="${+s.bw>0?+s.bw:""}" style="max-width:8em"></div><button class="btn alt sm" type="button" data-act="bw">Simpan berat</button></div>`:""}${i<5?`<button class="btn sm" type="button" data-act="next">Tandai: ${S[i+1]}</button>`:""}<button class="btn alt sm" type="button" data-act="pay">${s.pay==="lunas"?"Batalkan lunas":"Tandai lunas"}</button>${i>1?`<button class="btn alt sm" type="button" data-act="back">Mundur</button>`:i===1?`<button class="btn alt sm" type="button" data-act="undo">Batalkan penerimaan</button>`:""}${chat(i>=5?`Halo ${o.i}, limbah pesanan ${o.c} sudah selesai dimusnahkan. Total tagihan ${rp(val)}. Terima kasih telah memakai B3-Care.`:`Halo ${o.i}, status pesanan B3-Care ${o.c}: ${S[i]}. Jadwal jemput ${fD(s.j)}.${mt?" Diangkut oleh "+mt.nm+".":""} Lacak dengan kode ${o.c}.`)}${chatM}`;
+const share=s&&s.st!=="ditolak"?`mitra ${rp(val*(100-kom())/100)} · B3-Care ${rp(val*kom()/100)}`:"-";
+return `<article class="card oc" data-c="${esc(o.c)}" data-k="${esc(o.k||"")}"><div class="h"><span class="code">${esc(o.c)}</span>${pill(o.c)}<span class="when">Masuk ${esc(fT(o.t))}</span></div><div class="kv"><div><span>Instansi</span><b>${esc(o.i)} <span class="mut">(${esc(o.f||"-")})</span></b></div><div><span>WhatsApp</span><b>${esc(o.h)}</b></div><div><span>Jenis limbah</span><b>${esc(o.w)}</b></div><div><span>Berat</span><b>${esc(nf.format(+o.v||0))} ${esc(o.u)}${s&&+s.bw>0?` <span class="mut">(timbang ${esc(nf.format(+s.bw))})</span>`:""}</b></div><div><span>Kecamatan</span><b>${esc(o.kc||"-")}</b></div><div><span>Alamat</span><b>${esc(o.a)}</b></div><div><span>Tanggal diminta</span><b>${esc(fD(o.d))}</b></div><div><span>Nilai pesanan</span><b>${esc(rp(val))} <span class="mut">${s&&+s.bw>0?"(final)":"(estimasi)"}</span></b></div><div><span>Mitra</span><b>${esc(mt?mt.nm:"-")}</b></div><div><span>Armada</span><b>${esc(s?.tr&&fleet[s.tr]?fleet[s.tr].pl:"-")}</b></div><div><span>Bagi hasil ${100-kom()}/${kom()}</span><b>${esc(share)}</b></div><div><span>Catatan</span><b>${esc(o.n||"-")}</b></div></div><div class="ac">${ac}<span class="err" hidden></span></div></article>`}).join("");
+}
+$("oTabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){oTab=b.dataset.t;renderOrders()}});
+$("oQ").addEventListener("input",renderOrders);
+const busy=new Set();
+async function act(card,a){const c=card.dataset.c;if(!RX.test(c)||busy.has(c)||!db)return;const o=findO(c),s=stat[c],er=card.querySelector(".err"),ref=db.doc("status/"+c),t=Date.now();const vtxt=`${nf.format(+o.v||0)} ${o.u}`;let job;
+const say=m=>{er.hidden=false;er.textContent=m};const fv=n=>card.querySelector(`[data-f="${n}"]`)?.value||"";
+if(a==="ok"){const j=fv("j");if(!j)return say("Isi tanggal jemput dulu.");const mt=fv("mt");if(!mt)return say("Pilih mitra pengangkut dulu. Belum ada? Tambahkan di menu Mitra berizin.");const tr=fv("tr");job=()=>ref.set({c,st:"diterima",s:1,tm:[t,t],j,mt,tr,bw:0,pay:"",r:"",w:o.w,v:vtxt,kc:o.kc||"",k:o.k||"",e:+o.e||0,upd:t})}
+else if(a==="no"){const r=fv("r").trim();if(!r)return say("Tulis alasan penolakan agar pemesan tahu.");job=()=>ref.set({c,st:"ditolak",s:-1,tm:[],j:"",mt:"",tr:"",r,w:o.w,v:vtxt,kc:o.kc||"",k:o.k||"",e:+o.e||0,upd:t})}
+else if(a==="next"&&s){const tm=(Array.isArray(s.tm)?s.tm:[]).slice(0,s.s+1);job=()=>ref.update({s:s.s+1,tm:[...tm,t],upd:t})}
+else if(a==="back"&&s){job=()=>ref.update({s:s.s-1,tm:(Array.isArray(s.tm)?s.tm:[]).slice(0,s.s),upd:t})}
+else if(a==="undo"){job=()=>ref.delete()}
+else if(a==="tr"&&s){const tr=fv("tr");job=()=>ref.update({tr,upd:t})}
+else if(a==="mt"&&s){const mt=fv("mt");const tr=s.tr&&fleet[s.tr]&&fleet[s.tr].mt&&fleet[s.tr].mt!==mt?"":(s.tr||"");job=()=>ref.update({mt,tr,upd:t})}
+else if(a==="bw"&&s){const bw=parseFloat(fv("bw"));if(!(bw>0))return say("Isi berat hasil timbang lebih dari 0.");job=()=>ref.update({bw,upd:t})}
+else if(a==="pay"&&s){job=()=>ref.update({pay:s.pay==="lunas"?"":"lunas",payT:t,upd:t})}
+if(!job)return;busy.add(c);for(const x of card.querySelectorAll("button,select,input"))x.disabled=true;
+try{await job();busy.delete(c);if(document.activeElement&&document.activeElement.closest("#oList"))document.activeElement.blur();renderOrders()}catch(e){say(e?.code==="invalid_argument"?"Akun ini tidak punya izin mengubah status.":"Gagal menyimpan. Coba lagi.");for(const x of card.querySelectorAll("button,select,input"))x.disabled=false}finally{busy.delete(c)}}
+$("oList").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)act(b.closest(".oc"),b.dataset.act)});
+$("oList").addEventListener("change",e=>{const card=e.target.closest(".oc");if(!card)return;const f=e.target.closest("[data-flt]");if(f){const tr=card.querySelector('[data-f="tr"]');tr.innerHTML=fOpt("",f.value);return}const s=e.target.closest("[data-chg]");if(s)act(card,s.dataset.chg)});
+
+let fEdit=null;
+function renderFleet(){if(!gate())return;const fl=fleetList().sort((a,b)=>String(a.pl).localeCompare(String(b.pl)));
+$("pickHint").textContent=pickId&&fleet[pickId]?`Klik peta untuk menaruh ${fleet[pickId].pl}, atau tempel lokasi dari WhatsApp`:"Pilih armada di daftar untuk memindahkan posisinya";
+$("fPasteRow").hidden=!(pickId&&fleet[pickId]);
+const mo=$("fMt").value;$("fMt").innerHTML=`<option value="">Tanpa mitra</option>`+mitraList().map(x=>`<option value="${esc(x.id)}">${esc(x.nm)}</option>`).join("");$("fMt").value=mo;
+$("fList").innerHTML=fl.length?fl.map(f=>`<div class="fr${f.id===pickId?" on":""}" data-f="${esc(f.id)}"><b>${esc(f.pl)} · ${esc(f.sp)}${f.mt&&mitra[f.mt]?` <span class="mut" style="font-weight:500">· ${esc(mitra[f.mt].nm)}</span>`:""}</b><select data-st aria-label="Status armada" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px"><option ${f.st!=="Bertugas"?"selected":""}>Siaga</option><option ${f.st==="Bertugas"?"selected":""}>Bertugas</option></select><span>${typeof f.lat==="number"?`Posisi ${esc(ago(f.upd))} · <a href="https://www.google.com/maps?q=${f.lat},${f.lng}" target="_blank" rel="noopener" style="color:var(--gi)">Google Maps</a>`:"Posisi belum diatur"}</span><span class="fb"><button class="btn alt sm" type="button" data-pick>${f.id===pickId?"Batal pilih":"Atur posisi"}</button>${f.hp?`<a class="btn alt sm" href="${esc(waLink(f.hp,"Halo "+f.sp+", mohon kirim lokasi terkini (share location) armada "+f.pl+"."))}" target="_blank" rel="noopener">Minta lokasi</a>`:""}<button class="btn alt sm" type="button" data-edit>Ubah</button><button class="btn red sm" type="button" data-del>Hapus</button></span></div>`).join(""):`<div class="empty">Belum ada armada. Tambahkan di formulir bawah.</div>`;
+drawMap("fleetMap");}
+function fleetForm(f){fEdit=f?f.id:null;$("fAddT").textContent=f?`Ubah armada ${f.pl}`:"Tambah armada";$("fPl").value=f?.pl||"";$("fSp").value=f?.sp||"";$("fHp").value=f?.hp||"";$("fMt").value=f?.mt||"";$("fSub").textContent=f?"Simpan perubahan":"Simpan armada";$("fCancel").hidden=!f}
+$("fCancel").addEventListener("click",()=>fleetForm(null));
+$("fList").addEventListener("click",async e=>{const row=e.target.closest("[data-f]");if(!row||!db)return;const id=row.dataset.f;
+if(e.target.closest("[data-pick]")){pickId=pickId===id?null:id;renderFleet();return}
+if(e.target.closest("[data-edit]")){fleetForm(fleet[id]);$("fAdd").scrollIntoView({behavior:"smooth",block:"center"});return}
+if(e.target.closest("[data-del]")){try{await db.doc("fleet/"+id).delete();if(pickId===id)pickId=null;if(fEdit===id)fleetForm(null)}catch(err){}}});
+$("fList").addEventListener("change",async e=>{const s=e.target.closest("[data-st]");if(!s||!db)return;const id=s.closest("[data-f]").dataset.f;try{await db.doc("fleet/"+id).update({st:s.value,upd2:Date.now()})}catch(err){}});
+$("fAdd").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const d={pl:$("fPl").value.trim().toUpperCase(),sp:$("fSp").value.trim(),hp:$("fHp").value.trim(),mt:$("fMt").value};
+try{if(fEdit&&fleet[fEdit]){await db.doc("fleet/"+fEdit).update(d)}else{const id="T"+Date.now().toString(36)+Math.floor(Math.random()*1e3);await db.doc("fleet/"+id).set({id,...d,st:"Siaga",upd:0});pickId=id}fleetForm(null);$("fErr").hidden=true}catch(err){$("fErr").hidden=false;$("fErr").textContent="Gagal menyimpan armada."}});
+const parseLoc=t=>{const m=/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{2,3}\.\d{3,})/.exec(String(t||""));if(!m)return null;const lat=+m[1],lng=+m[2];return Math.abs(lat)<=90&&Math.abs(lng)<=180?{lat,lng}:null};
+$("fPasteBtn").addEventListener("click",async()=>{const msg=$("fPasteMsg");if(!pickId||!db)return;const p=parseLoc($("fPaste").value);if(!p){msg.hidden=false;msg.textContent="Koordinat tidak ditemukan. Tempel link lokasi dari WhatsApp, misalnya https://maps.google.com/?q=-1.2654,116.8312";return}
+const out=p.lng<B.x0-.05||p.lng>B.x1+.05||p.lat<B.y0-.05||p.lat>B.y1+.05;try{await db.doc("fleet/"+pickId).update({lat:+p.lat.toFixed(5),lng:+p.lng.toFixed(5),upd:Date.now()});$("fPaste").value="";msg.hidden=false;msg.textContent=out?"Tersimpan, tetapi titik ini di luar Kota Balikpapan.":"Posisi tersimpan."}catch(err){msg.hidden=false;msg.textContent="Gagal menyimpan posisi."}});
+
+function repMonths(){const ms=new Set([thisMon]);for(const o of allOrders())ms.add(monOf(o.t||Date.now()));for(const a of Object.values(ads))if(/^\d{4}-\d{2}$/.test(a.mulai))ms.add(a.mulai);return [...ms].filter(m=>m<=thisMon).sort().reverse()}
+function renderRep(){if(!gate())return;const sel=$("rMonth").value||thisMon;$("rMonth").innerHTML=repMonths().map(m=>`<option value="${m}" ${m===sel?"selected":""}>${fM(m)}</option>`).join("");
+const m=$("rMonth").value||thisMon;const r=revOf(m);const inMon=allOrders().filter(o=>monOf(o.t||0)===m);const done=inMon.filter(o=>stOf(o.c)==="selesai").length;
+$("rKpi").innerHTML=[["Nilai transaksi",rp(r.gmv),`${r.os.length} pesanan diterima, lunas ${rp(r.paid)}`],["Bagian mitra "+(100-kom())+"%",rp(r.mt),"dibayarkan ke pengangkut dan pengolah"],["Komisi B3-Care "+nf.format(kom())+"%",rp(r.k),`${inMon.length} pesanan masuk, ${done} selesai`],["Total pendapatan B3-Care",rp(r.tot),`komisi + iklan ${rp(r.ad)}`]].map(([a,b,d])=>`<div class="card"><span>${a}</span><b class="num">${b}</b><small>${d}</small></div>`).join("");
+const tr=[...Array(6)].map((_,i)=>addMon(m,i-5)).map(mm=>({mm,...revOf(mm)}));const mx=Math.max(1,...tr.map(x=>x.tot));
+$("rTrend").innerHTML=tr.map(x=>`<div class="bar"><span>${fM(x.mm).slice(0,3)} ${x.mm.slice(2,4)}</span><span class="t"><i style="width:${(x.k/mx*100).toFixed(1)}%;background:var(--g)"></i><i style="width:${(x.ad/mx*100).toFixed(1)}%;background:var(--lime)"></i></span><b class="num nw">${rp(x.tot)}</b></div>`).join("");
+const share=r.tot?Math.round(r.ad/r.tot*100):0;
+$("rSrc").innerHTML=`<table><tbody><tr><td>Komisi ${nf.format(kom())}% × nilai transaksi ${rp(r.gmv)}</td><td class="r nw num">${rp(r.k)}</td></tr>${r.al.map(a=>`<tr><td>Iklan: ${esc(a.m)} <span class="mut">(${esc(a.pk||"")})</span></td><td class="r nw num">${rp(a.nom)}</td></tr>`).join("")||`<tr><td class="mut">Belum ada iklan aktif</td><td class="r">Rp 0</td></tr>`}<tr><td><b>Total</b></td><td class="r nw num"><b>${rp(r.tot)}</b></td></tr></tbody></table><p class="sm mut" style="margin:10px 0 0">Iklan menyumbang ${share}% pendapatan bulan ini.</p>`;
+const bm={};for(const o of r.os){const id=stat[o.c].mt||"";const x=bm[id]||(bm[id]={n:mitra[id]?.nm||"Belum ada mitra",c:0,v:0,p:0});x.c++;x.v+=valOf(o);if(stat[o.c].pay==="lunas")x.p+=valOf(o)}
+const bl=Object.values(bm).sort((a,b)=>b.v-a.v);
+$("rMitra").innerHTML=bl.length?`<table><thead><tr><th>Mitra</th><th class="r">Pesanan</th><th class="r">Nilai</th><th class="r">Bagian mitra</th><th class="r">Komisi</th><th class="r">Lunas</th></tr></thead><tbody>${bl.map(x=>`<tr><td>${esc(x.n)}</td><td class="r num">${x.c}</td><td class="r nw num">${rp(x.v)}</td><td class="r nw num">${rp(x.v*(100-kom())/100)}</td><td class="r nw num">${rp(x.v*kom()/100)}</td><td class="r nw num">${rp(x.p)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Belum ada pesanan diterima di bulan ini.</div>`;
+const vol={};for(const o of r.os){const k=o.w;const s=stat[o.c];const x=vol[k]||(vol[k]={n:o.w,u:o.u,v:0,e:0,c:0});x.v+=+s.bw>0?+s.bw:(+o.v||0);x.e+=valOf(o);x.c++}
+const vl=Object.values(vol).sort((a,b)=>b.e-a.e);
+$("rVol").innerHTML=vl.length?`<table><thead><tr><th>Jenis</th><th class="r">Pesanan</th><th class="r">Berat</th><th class="r">Nilai</th></tr></thead><tbody>${vl.map(x=>`<tr><td>${esc(x.n)}</td><td class="r num">${x.c}</td><td class="r nw num">${nf.format(+x.v.toFixed(1))} ${esc(x.u)}</td><td class="r nw num">${rp(x.e)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Belum ada pesanan diterima di bulan ini.</div>`;
+const kc={};for(const k of KEC)kc[k]=0;for(const o of inMon)if(kc[o.kc]!==undefined)kc[o.kc]++;const km=Math.max(1,...Object.values(kc));
+$("rKec").innerHTML=KEC.map(k=>`<div class="bar"><span>${esc(k.replace("Balikpapan ",""))}</span><span class="t"><i style="width:${(kc[k]/km*100).toFixed(1)}%;background:var(--g)"></i></span><b class="num">${kc[k]}</b></div>`).join("");
+}
+const repCsv=m=>{const l=allOrders().filter(o=>monOf(o.t||0)===m);const r=revOf(m);const rows=[["Kode","Tanggal pesan","Instansi","Fasilitas","Kecamatan","Jenis limbah","Berat perkiraan","Berat timbang","Satuan","Status","Mitra","Nomor izin mitra","Pembayaran","Nilai (Rp)","Bagian mitra (Rp)","Komisi B3-Care (Rp)"],...l.map(o=>{const s=stat[o.c];const ok=s&&s.st!=="ditolak";const v=ok?valOf(o):0;const mt=mitra[s?.mt]||{};return [o.c,fT(o.t),o.i,o.f||"",o.kc||"",o.w,o.v,+s?.bw>0?s.bw:"",o.u,stOf(o.c),mt.nm||"",mt.iz||"",s?.pay==="lunas"?"Lunas":"Belum",Math.round(v),Math.round(v*(100-kom())/100),Math.round(v*kom()/100)]}),[],["Iklan mitra aktif"],...r.al.map(a=>[a.m,a.pk||"",a.nom]),[],["Total nilai transaksi",Math.round(r.gmv)],["Total bagian mitra",Math.round(r.mt)],["Total komisi",Math.round(r.k)],["Total iklan",Math.round(r.ad)],["Total pendapatan B3-Care",Math.round(r.tot)]];return rows.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n")};
+$("rMonth").addEventListener("change",renderRep);
+$("rDl").addEventListener("click",e=>saveCsv(`laporan-b3care-${$("rMonth").value}.csv`,repCsv($("rMonth").value),e.currentTarget));
+$("rCopy").addEventListener("click",e=>copy(repCsv($("rMonth").value),e.currentTarget));
+
+/* ---------- mitra berizin ---------- */
+let mEdit=null;
+function renderMitra(){if(!gate())return;const l=mitraList().sort((a,b)=>String(a.nm).localeCompare(String(b.nm)));const r=revOf(thisMon);
+if(!$("mKs").dataset.built){$("mKs").innerHTML=items().map(x=>`<label class="chk"><input type="checkbox" value="${x.k}" checked>${esc(x.n)}</label>`).join("");$("mKs").dataset.built="1"}
+const cnt={};for(const o of r.os){const id=stat[o.c].mt;if(id)cnt[id]=(cnt[id]||{c:0,v:0}),cnt[id].c++,cnt[id].v+=valOf(o)}
+$("mKpi").innerHTML=[["Mitra aktif",l.filter(mOk).length,`dari ${l.length} terdaftar`],["Izin perlu diperbarui",l.filter(x=>mExp(x)||mSoon(x)).length,"habis atau ≤60 hari lagi"],["Pesanan lewat mitra",r.os.filter(o=>stat[o.c].mt).length,fM(thisMon)],["Bagian mitra "+(100-kom())+"%",rp(r.mt),"bulan ini"]].map(([a,b,d])=>`<div class="card"><span>${a}</span><b class="num">${b}</b><small>${d}</small></div>`).join("");
+$("mList").innerHTML=l.length?l.map(x=>{const st=x.on===false?`<span class="pill no">Nonaktif</span>`:mExp(x)?`<span class="pill no">Izin habis</span>`:mSoon(x)?`<span class="pill wait">Izin segera habis</span>`:`<span class="pill">Aktif</span>`;const ks=Array.isArray(x.ks)&&x.ks.length?x.ks.map(k=>itemOf(k)?.n).filter(Boolean):["Semua jenis"];const c=cnt[x.id]||{c:0,v:0};
+return `<div class="fr" data-m="${esc(x.id)}"><b>${esc(x.nm)}</b>${st}<span style="grid-column:1/-1">${esc(x.jn||"")} · Izin ${esc(x.iz||"-")}${x.exp?` · berlaku s.d. ${esc(fD(x.exp))}`:""}</span><span style="grid-column:1/-1">${esc(ks.join(", "))}</span><span style="grid-column:1/-1">Bulan ini: ${c.c} pesanan, bagian mitra ${rp(c.v*(100-kom())/100)}</span><span class="fb">${x.wa?`<a class="btn alt sm" href="${esc(waLink(x.wa,"Halo "+x.nm+", ini admin B3-Care."))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-chat"/></svg>Chat</a>`:""}<button class="btn alt sm" type="button" data-medit>Ubah</button><button class="btn red sm" type="button" data-mdel>Hapus</button></span></div>`}).join(""):`<div class="empty">Belum ada mitra. Tambahkan pengangkut atau pengolah berizin yang akan menjalankan penjemputan.</div>`;}
+function mitraForm(x){mEdit=x?x.id:null;$("mFormT").textContent=x?`Ubah ${x.nm}`:"Tambah mitra";$("mNm").value=x?.nm||"";$("mJn").value=x?.jn||"Pengangkut";$("mWa").value=x?.wa||"";$("mIz").value=x?.iz||"";$("mExp").value=x?.exp||"";$("mOn").checked=x?x.on!==false:true;
+for(const c of $("mKs").querySelectorAll("input"))c.checked=!x||!Array.isArray(x.ks)||!x.ks.length||x.ks.includes(c.value);$("mSub").textContent=x?"Simpan perubahan":"Simpan mitra";$("mCancel").hidden=!x}
+$("mCancel").addEventListener("click",()=>mitraForm(null));
+$("mList").addEventListener("click",async e=>{const row=e.target.closest("[data-m]");if(!row||!db)return;const id=row.dataset.m;
+if(e.target.closest("[data-medit]")){mitraForm(mitra[id]);$("mForm").scrollIntoView({behavior:"smooth",block:"center"});return}
+if(e.target.closest("[data-mdel]")){try{await db.doc("mitra/"+id).delete();if(mEdit===id)mitraForm(null)}catch(err){}}});
+$("mForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const ks=[...$("mKs").querySelectorAll("input:checked")].map(c=>c.value);
+const d={nm:$("mNm").value.trim(),jn:$("mJn").value,wa:$("mWa").value.trim(),iz:$("mIz").value.trim(),exp:$("mExp").value,ks:ks.length===ITEMS.length?[]:ks,on:$("mOn").checked,upd:Date.now()};
+try{if(mEdit&&mitra[mEdit])await db.doc("mitra/"+mEdit).update(d);else{const id="M"+Date.now().toString(36);await db.doc("mitra/"+id).set({id,...d,t:Date.now()})}mitraForm(null);$("mErr").hidden=true}catch(err){$("mErr").hidden=false;$("mErr").textContent="Gagal menyimpan mitra."}});
+function renderMitraPublic(){const l=mitraList().filter(mOk);$("mitraBand").hidden=!l.length;
+$("mitraPub").innerHTML=l.map(x=>{const ks=Array.isArray(x.ks)&&x.ks.length?x.ks.map(k=>itemOf(k)?.n).filter(Boolean).join(", "):"Semua jenis limbah di daftar harga";return `<div class="card ad"><span class="tag">${esc(x.jn||"Mitra")}</span><h4>${esc(x.nm)}</h4><p class="sm" style="margin:0">Izin: <b>${esc(x.iz||"-")}</b>${x.exp?`<br>Berlaku s.d. ${esc(fD(x.exp))}`:""}</p><p class="sm mut" style="margin:0">${esc(ks)}</p></div>`}).join("");}
+
+/* ---------- simulasi bisnis ---------- */
+const SEG=[{k:"klinik",n:"Klinik pratama & utama",N:71,a:30,v:13.5,pk:2,it:"medis",b:"60 pasien/hari × 7,5 g × 30 hari"},{k:"pkm",n:"Puskesmas",N:27,a:30,v:48,pk:4,it:"medis",b:"1,6 kg/hari × 30 hari"},{k:"rs",n:"Rumah sakit",N:14,a:5,v:1020,pk:15,it:"medis",b:"50 tempat tidur terisi × 0,68 kg × 30 hari"},{k:"lab",n:"Laboratorium klinik",N:10,a:30,v:52,pk:4,it:"lab",b:"12 kg/minggu (jumlah lab: asumsi)"},{k:"bkl",n:"Bengkel",N:20,a:20,v:100,pk:1,it:"oli",b:"100 liter oli/bulan (asumsi)"}];
+const COST=[["Gaji admin & layanan pelanggan",4000000],["Pemasaran",1000000],["Server, domain, WhatsApp Business",500000],["Operasional lain",500000]];
+const simDef=()=>({seg:SEG.map(s=>({N:s.N,a:s.a,v:s.v,pk:s.pk})),kom:15,ads:[1,2,1],cost:COST.map(c=>c[1]),modal:25000000,ramp:6});
+let sim=simDef(),simDb=null,simTouched=false;
+const simMerge=d=>{const b=simDef();if(!d||typeof d!=="object")return b;return {seg:b.seg.map((s,i)=>({...s,...(Array.isArray(d.seg)&&d.seg[i]?d.seg[i]:{})})),kom:+d.kom>=0?+d.kom:b.kom,ads:b.ads.map((x,i)=>Array.isArray(d.ads)&&d.ads[i]!==undefined?+d.ads[i]:x),cost:b.cost.map((x,i)=>Array.isArray(d.cost)&&d.cost[i]!==undefined?+d.cost[i]:x),modal:+d.modal>=0?+d.modal:b.modal,ramp:+d.ramp>=1?+d.ramp:b.ramp}};
+function simCalc(sc,komOverride){const kp=(komOverride??sc.kom)/100;const segs=SEG.map((s,i)=>{const x=sc.seg[i];const it=itemOf(s.it);const act=x.N*x.a/100;const billed=Math.max(x.v,it.min*x.pk);const gmv=act*billed*it.p;return {s,x,it,act,billed,gmv}});
+const gmv=segs.reduce((a,x)=>a+x.gmv,0);const pk=C().pk;const ad=sc.ads.reduce((a,n,i)=>a+n*(+pk[i]?.p||0),0);const cost=sc.cost.reduce((a,c)=>a+c,0);
+const rev=gmv*kp+ad;const months=[];let cum=-sc.modal,bep=null;for(let m=1;m<=60;m++){const f=Math.min(1,m/sc.ramp);const k=gmv*kp*f,a=ad*f;const p=k+a-cost;cum+=p;if(m<=12)months.push({m,k,a,p,cum});if(bep===null&&cum>=0)bep=m}
+return {segs,gmv,ad,cost,rev,k:gmv*kp,profit:rev-cost,months,bep,share:rev?ad/rev:0}}
+const jt=v=>{const a=Math.abs(v);return (v<0?"−":"")+(a>=1e6?"Rp "+nf.format(+(a/1e6).toFixed(1))+" jt":rp(a))};
+function simInputs(){const sc=sim;
+$("simSeg").innerHTML=SEG.map((s,i)=>{const x=sc.seg[i];const it=itemOf(s.it);return `<tr><td><b>${esc(s.n)}</b><br><span class="sm mut">${esc(s.b)}</span></td><td><input type="number" min="0" step="1" data-s="N" data-i="${i}" value="${x.N}" aria-label="Jumlah ${esc(s.n)}"></td><td><input type="number" min="0" max="100" step="1" data-s="a" data-i="${i}" value="${x.a}" aria-label="Target persen ${esc(s.n)}"></td><td><input type="number" min="0" step="0.5" data-s="v" data-i="${i}" value="${x.v}" aria-label="Limbah per bulan ${esc(s.n)}"> <span class="sm mut">${it.u}</span></td><td><input type="number" min="1" step="1" data-s="pk" data-i="${i}" value="${x.pk}" aria-label="Jemput per bulan ${esc(s.n)}"></td></tr>`}).join("");
+$("simKom").value=sc.kom;$("simRamp").value=sc.ramp;$("simModal").value=sc.modal;
+$("simAds").innerHTML=C().pk.map((p,i)=>`<tr><td>${esc(p.n)} <span class="sm mut">(${rp(p.p)}/bln)</span></td><td><input type="number" min="0" step="1" data-ad="${i}" value="${sc.ads[i]??0}" aria-label="Slot ${esc(p.n)}"></td></tr>`).join("");
+$("simCost").innerHTML=COST.map((c,i)=>`<tr><td>${esc(c[0])}</td><td><input type="number" min="0" step="100000" data-cost="${i}" value="${sc.cost[i]}" aria-label="${esc(c[0])}"></td></tr>`).join("");}
+function simRead(){const sc=simDef();for(const el of $("simSeg").querySelectorAll("[data-s]"))sc.seg[+el.dataset.i][el.dataset.s]=Math.max(0,+el.value||0);sc.seg.forEach(x=>{x.a=Math.min(100,x.a);x.pk=Math.max(1,x.pk)});sc.kom=Math.min(50,Math.max(0,+$("simKom").value||0));sc.ramp=Math.max(1,+$("simRamp").value||1);sc.modal=Math.max(0,+$("simModal").value||0);sc.ads=[...$("simAds").querySelectorAll("[data-ad]")].map(el=>Math.max(0,+el.value||0));sc.cost=[...$("simCost").querySelectorAll("[data-cost]")].map(el=>Math.max(0,+el.value||0));return sc}
+function simOut(){const r=simCalc(sim);const bepTxt=b=>b===null?"lebih dari 5 tahun":`bulan ke-${b}`;
+const r10=simCalc(sim,10);
+$("simHead").textContent=r.profit>0?`Dengan komisi ${nf.format(sim.kom)}%, B3-Care untung ${jt(r.profit)} per bulan setelah target tercapai; modal kembali ${bepTxt(r.bep)}.`:`Dengan komisi ${nf.format(sim.kom)}%, B3-Care masih rugi ${jt(-r.profit)} per bulan setelah target tercapai.`;
+$("simSub").textContent=`Iklan menyumbang ${Math.round(r.share*100)}% pendapatan. ${r10.profit<0?`Dengan komisi 10%, B3-Care rugi ${jt(-r10.profit)} per bulan.`:`Dengan komisi 10%, laba ${jt(r10.profit)} per bulan.`}`;
+$("simKpi").innerHTML=[["Nilai transaksi / bulan",jt(r.gmv),`${nf.format(+r.segs.reduce((a,x)=>a+x.act,0).toFixed(1))} lokasi aktif`],["Pendapatan / bulan",jt(r.rev),`komisi ${jt(r.k)} + iklan ${jt(r.ad)}`],["Laba / bulan",jt(r.profit),`biaya ${jt(r.cost)}`],["Balik modal",bepTxt(r.bep),`modal awal ${jt(sim.modal)}`]].map(([a,b,d])=>`<div class="card"><span>${a}</span><b class="num" style="${a==="Laba / bulan"&&r.profit<0?"color:var(--red)":""}">${b}</b><small>${d}</small></div>`).join("");
+const mx=Math.max(1,...r.months.map(x=>x.k+x.a),r.cost);
+$("simChart").innerHTML=r.months.map(x=>`<div class="bar sim"><span>Bln ${x.m}</span><span class="t" style="position:relative"><i style="width:${(x.k/mx*100).toFixed(1)}%;background:var(--g)"></i><i style="width:${(x.a/mx*100).toFixed(1)}%;background:var(--lime)"></i><em style="left:${(r.cost/mx*100).toFixed(1)}%"></em></span><b class="num nw" style="color:${x.p<0?"var(--red)":"var(--gi)"}">${jt(x.p)}</b></div>`).join("");
+$("simCmp").innerHTML=[...new Set([10,15,20,sim.kom])].sort((a,b)=>a-b).map(kp=>{const x=simCalc(sim,kp);return `<tr${kp===sim.kom?' style="background:var(--gs)"':""}><td><b>${nf.format(kp)}%</b>${kp===sim.kom?" <span class='sm mut'>(dipakai)</span>":""}</td><td class="r nw num">${jt(x.rev)}</td><td class="r nw num" style="color:${x.profit<0?"var(--red)":"inherit"}">${jt(x.profit)}</td><td class="r nw">${x.bep===null?"&gt; 5 tahun":"bulan "+x.bep}</td></tr>`}).join("");
+$("simSegOut").innerHTML=r.segs.map(x=>`<tr><td>${esc(x.s.n)}</td><td class="r num">${nf.format(+x.act.toFixed(1))}</td><td class="r nw num">${nf.format(Math.round(x.act*x.billed))} ${x.it.u}</td><td class="r nw num">${jt(x.gmv)}</td><td class="r nw num">${jt(x.gmv*sim.kom/100)}</td></tr>`).join("");}
+function renderSim(){if(!gate())return;if(!(document.activeElement&&document.activeElement.closest("[data-av='admin-simulasi']"))){if(!simTouched)sim=simMerge(simDb);simInputs()}simOut()}
+$("simForm").addEventListener("input",()=>{simTouched=true;sim=simRead();simOut()});$("simForm").addEventListener("submit",e=>e.preventDefault());
+$("simReset").addEventListener("click",()=>{sim=simDef();simTouched=true;simInputs();simOut()});
+$("simSave").addEventListener("click",async e=>{const btn=e.currentTarget;const l=btn.dataset.l||(btn.dataset.l=btn.textContent);if(!db)return;try{await db.doc("config/sim").set({...sim,upd:Date.now()});simTouched=false;btn.textContent="Tersimpan"}catch(err){btn.textContent="Gagal menyimpan"}setTimeout(()=>btn.textContent=l,2200)});
+
+function renderAdAdmin(){if(!gate())return;$("adP").innerHTML=C().pk.map(p=>`<option value="${esc(p.n)}">${esc(p.n)} (${rp(p.p)}/bln)</option>`).join("");if(!$("adS").value)$("adS").value=thisMon;
+const l=Object.values(ads).filter(a=>a&&a.id).sort((a,b)=>String(b.mulai).localeCompare(String(a.mulai)));
+$("adList").innerHTML=l.length?`<div class="scroll"><table><thead><tr><th>Mitra</th><th>Periode</th><th class="r">Rp/bln</th><th></th></tr></thead><tbody>${l.map(a=>`<tr data-ad="${esc(a.id)}"><td><b>${esc(a.m)}</b><br><span class="sm mut">${esc(a.pk||"")} · ${adActive(a,thisMon)?"Aktif":"Tidak aktif"}</span></td><td class="nw sm">${esc(fM(a.mulai))}<br>${esc(String(a.dur))} bulan</td><td class="r nw num">${rp(a.nom)}</td><td class="r"><button class="btn red sm" type="button" data-del>Hapus</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Belum ada kontrak iklan.</div>`;}
+$("adList").addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b||!db)return;const id=b.closest("[data-ad]").dataset.ad;try{await db.doc("ads/"+id).delete()}catch(err){}});
+$("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const p=C().pk.find(x=>x.n===$("adP").value)||C().pk[0];const id="A"+Date.now().toString(36);const u=$("adU").value.trim();
+if(u&&!safeUrl(u)){$("adErr").hidden=false;$("adErr").textContent="Alamat situs harus diawali https://";return}
+try{await db.doc("ads/"+id).set({id,m:$("adM").value.trim(),kat:$("adK").value,pk:p.n,nom:+p.p||0,mulai:$("adS").value,dur:Math.max(1,parseInt($("adD").value)||1),tag:$("adT").value.trim(),wa:$("adW").value.trim(),url:u,on:true,t:Date.now()});$("adForm").reset();$("adS").value=thisMon;$("adErr").hidden=true}catch(err){$("adErr").hidden=false;$("adErr").textContent="Gagal menyimpan kontrak."}});
+
+function renderSet(){if(!gate())return;if(document.activeElement&&document.activeElement.closest("[data-av='admin-pengaturan']"))return;const c=C();
+$("sWa").value=c.wa||"";$("sKom").value=kom();
+$("sItems").innerHTML=items().map(x=>`<tr data-k="${x.k}"><td>${esc(x.n)}<br><span class="sm mut">referensi ${x.lo===x.hi?nf.format(x.lo):nf.format(x.lo)+"–"+nf.format(x.hi)}</span></td><td><input type="number" min="0" step="50" data-p value="${x.p}" aria-label="Harga ${esc(x.n)}"></td><td><input type="number" min="0" step="1" data-m value="${x.min}" aria-label="Minimal ${esc(x.n)}" style="max-width:6em"> ${x.u}</td></tr>`).join("");
+$("sPk").innerHTML=c.pk.map((p,i)=>`<tr data-i="${i}"><td><input data-n value="${esc(p.n)}" aria-label="Nama paket"></td><td><input type="number" min="0" step="50000" data-pp value="${+p.p||0}" aria-label="Harga paket"></td></tr>`).join("");}
+$("sSave").addEventListener("click",async()=>{if(!db)return;const it={};for(const r of $("sItems").querySelectorAll("tr")){it[r.dataset.k]={p:+r.querySelector("[data-p]").value||0,min:+r.querySelector("[data-m]").value||0}}
+const pk=[...$("sPk").querySelectorAll("tr")].map((r,i)=>({n:r.querySelector("[data-n]").value.trim()||DEFPK[i]?.n||"Paket",p:+r.querySelector("[data-pp]").value||0,d:C().pk[i]?.d||""}));
+const m=$("sMsg");try{await db.doc("config/main").set({wa:$("sWa").value.trim(),kom:Math.min(50,Math.max(0,+$("sKom").value||0)),items:it,pk,upd:Date.now()});m.hidden=false;m.className="note";m.textContent="Pengaturan tersimpan dan sudah berlaku di web pengguna."}catch(e){m.hidden=false;m.className="note warn";m.textContent="Gagal menyimpan pengaturan."}});
+
+/* ---------- render all / router ---------- */
+const PUB=["beranda","harga","lacak","pesanan","mitra"],ADM=["admin","admin-pesanan","admin-mitra","admin-armada","admin-laporan","admin-simulasi","admin-iklan","admin-pengaturan"];
+let view="beranda";
+function renderAll(){syncWa();renderPrices();renderAds();renderMitraPublic();renderUser();renderAcc();$("toAdm").hidden=!admin;
+if(cur&&view==="lacak")track(cur);
+if(ADM.includes(view)){({"admin":renderDash,"admin-pesanan":renderOrders,"admin-armada":renderFleet,"admin-laporan":renderRep,"admin-mitra":renderMitra,"admin-simulasi":renderSim,"admin-iklan":renderAdAdmin,"admin-pengaturan":renderSet})[view]();if(view!=="admin")renderDash()}
+redrawMaps();}
+function route(){const h=location.hash.slice(1);view=PUB.includes(h)||ADM.includes(h)?h:"beranda";if(STD&&(ADM.includes(view)||view==="pesanan"))view="beranda";const isA=ADM.includes(view);
+$("pub").hidden=isA;$("adm").hidden=!isA;
+for(const m of document.querySelectorAll("#pub main[data-view]"))m.hidden=m.dataset.view!==view;
+for(const s of document.querySelectorAll("#aViews [data-av]"))s.hidden=s.dataset.av!==view;
+for(const a of document.querySelectorAll(".nav a,.side a"))a.classList.toggle("on",a.getAttribute("href")==="#"+view);
+const tgt=takeTarget();window.scrollTo(0,0);if(tgt){const el=$(tgt);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+renderAll();}
+let goTarget="";const takeTarget=()=>{const t=goTarget;goTarget="";return t};
+for(const a of document.querySelectorAll("[data-goto]"))a.addEventListener("click",()=>{goTarget=a.dataset.goto});
+addEventListener("hashchange",route);
+
+const go=code=>{const k=String(code).trim().toUpperCase();$("tCode").value=k;cur=k;if(location.hash!=="#lacak")location.hash="lacak";else track(k)};
+$("qt").addEventListener("submit",e=>{e.preventDefault();go($("qtCode").value)});
+$("tf").addEventListener("submit",e=>{e.preventDefault();cur=$("tCode").value.trim().toUpperCase();track(cur)});
+for(const id of ["tMine","uList"])$(id).addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)go(b.dataset.c)});
+$("ptab").addEventListener("click",e=>{const b=e.target.closest("[data-oi]");if(b)openOrder(b.dataset.oi)});
+
+async function copy(t,btn){const l=btn.dataset.l||(btn.dataset.l=btn.textContent);try{await navigator.clipboard.writeText(t);btn.textContent="Tersalin"}catch(e){btn.textContent="Gagal menyalin"}setTimeout(()=>btn.textContent=l,2200)}
+async function saveCsv(name,data,btn){const l=btn.dataset.l||(btn.dataset.l=btn.textContent);if(!dl){btn.textContent="Unduhan tidak tersedia, pakai Salin";setTimeout(()=>btn.textContent=l,2600);return}try{await dl.save({filename:name,data:"﻿"+data});btn.textContent="Diunduh"}catch(e){btn.textContent="Unduhan dibatalkan"}setTimeout(()=>btn.textContent=l,2200)}
+
+/* ---------- order dialog ---------- */
+const od=$("od");$("oDate").min=today;$("oKec").innerHTML=KEC.map(k=>`<option>${esc(k)}</option>`).join("");
+const oCalc=()=>{const x=itemOf($("oItem").value)||items()[0];$("oUnit").textContent=x.u;const v=parseFloat($("oVol").value)||0;const b=billed(x,v);$("oTot").textContent=rp(x.p*b);$("oCalc").textContent=v&&v<x.min?`Di bawah minimal ${x.min} ${x.u}: ditagih ${x.min} ${x.u} × ${rp(x.p)}`:`${nf.format(b)} ${x.u} × ${rp(x.p)}, minimal angkut ${x.min} ${x.u}`;return {x,v,b}};
+$("of").addEventListener("input",oCalc);
+function openOrder(k,v){$("of").hidden=false;$("oRes").hidden=true;$("oSub").disabled=false;if(k)$("oItem").value=k;if(v)$("oVol").value=v;if(!$("oDate").value)$("oDate").value=today;$("odT").textContent=admin?"Tambah pesanan manual":"Pesan penjemputan";$("oSub").textContent=db&&uid&&mineReady?"Kirim pesanan":"Lanjut kirim lewat WhatsApp";oCalc();try{od.showModal()}catch(e){od.setAttribute("open","")}}
+for(const b of document.querySelectorAll("[data-order]"))b.addEventListener("click",()=>openOrder());
+$("odX").addEventListener("click",()=>od.close());
+const newCode=()=>{const used=new Set([...Object.keys(stat),...allOrders().map(o=>o.c)]);let c;do{c="B3-"+String(now.getFullYear()).slice(2)+pad(now.getMonth()+1)+"-"+(10000+Math.floor(Math.random()*90000))}while(used.has(c));return c};
+function showRes(h){$("of").hidden=true;const r=$("oRes");r.hidden=false;r.innerHTML=h}
+$("of").addEventListener("submit",async e=>{e.preventDefault();const {x,v,b}=oCalc();
+const o={c:"",i:$("oInst").value.trim(),f:$("oFac").value,h:$("oHp").value.trim(),k:x.k,w:x.n,v,u:x.u,p:x.p,mn:x.min,e:x.p*b,kc:$("oKec").value,a:$("oAddr").value.trim(),d:$("oDate").value,n:$("oNote").value.trim(),t:Date.now()};
+const sum=c=>`Pesanan penjemputan B3-Care${c?"\nKode: "+c:""}\nInstansi: ${o.i} (${o.f})\nWhatsApp: ${o.h}\nJenis limbah: ${o.w}\nPerkiraan berat: ${nf.format(v)} ${o.u}\nKecamatan: ${o.kc}\nAlamat: ${o.a}\nTanggal jemput diminta: ${fD(o.d)}${o.n?"\nCatatan: "+o.n:""}\nEstimasi biaya: ${rp(o.e)}${v<x.min?" (tarif minimal "+x.min+" "+x.u+")":""}`;
+const viaWa=why=>{const s=sum("");showRes(`<div class="note warn">${why}</div><pre class="out">${esc(s)}</pre><div class="hcta" style="margin:0"><a class="btn" href="${esc(waLink(C().wa,s))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-chat"/></svg>Kirim ke WhatsApp admin</a><button class="btn alt" type="button" id="oCopy">Salin ringkasan</button></div>`);$("oCopy").addEventListener("click",ev=>copy(s,ev.currentTarget))};
+if(!db||!uid||!mineReady||mode==="err"){viaWa(STD?"Kirim pesanan ini ke WhatsApp admin. Admin akan membalas dengan kode pengangkutan dan jadwal penjemputan.":"Pesanan dikirim lewat WhatsApp karena akun ini belum terhubung ke database B3-Care. Admin akan membalas dengan kode pengangkutan.");return}
+$("oSub").disabled=true;o.c=newCode();
+try{await db.doc("orders/"+uid).set({list:[...mine.filter(okO),o],upd:o.t});const s=sum(o.c);
+showRes(`<div><span class="sm mut">Kode pengangkutan</span><div style="font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--gi)">${esc(o.c)}</div></div><div class="note">${admin?"Pesanan tersimpan dan muncul di Portal admin dengan status Menunggu.":"Pesanan masuk ke admin. Kirim juga ke WhatsApp agar admin segera memprosesnya."}</div><pre class="out">${esc(s)}</pre><div class="hcta" style="margin:0">${admin?"":`<a class="btn" href="${esc(waLink(C().wa,s))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-chat"/></svg>Kirim ke WhatsApp admin</a>`}<button class="btn alt" type="button" id="oTrack">Lihat status</button></div>`);
+$("oTrack").addEventListener("click",()=>{od.close();go(o.c)});$("of").reset();
+}catch(err){$("oSub").disabled=false;if(err?.code==="invalid_argument")viaWa("Akun Anda hanya punya akses lihat, jadi pesanan dikirim lewat WhatsApp. Admin akan membalas dengan kode pengangkutan.");else if(err?.code==="quota_exceeded")viaWa("Penyimpanan database penuh, jadi pesanan dikirim lewat WhatsApp.");else showRes(`<div class="note warn">Gagal mengirim pesanan. Periksa koneksi lalu coba lagi.</div><button class="btn" type="button" id="oRetry">Kembali ke formulir</button>`),$("oRetry")?.addEventListener("click",()=>{$("of").hidden=false;$("oRes").hidden=true})}
+});
+
+/* ---------- database ---------- */
+function setMode(m){mode=m;renderAll()}
+async function start(){
+if(!window.claude||typeof window.claude.use!=="function"){setMode("off");return}
+try{db=await window.claude.use("db");user=await window.claude.use("user");dl=await window.claude.use("downloads")}catch(e){db=db||null}
+if(!db){setMode("off");return}
+uid=user?await user.id():null;admin=user?!!(await user.canEdit()):false;
+const conf2=new Set();const need=["status","fleet","config","ads","mitra","sim"].concat(uid?["mine"]:[],admin?["all"]:[]);
+const timer=setTimeout(()=>{if(mode==="loading")setMode("slow")},10000);
+const got=(n,snap)=>{if(!snap.metadata.fromCache){conf2.add(n);if(n==="mine")mineReady=true;if(need.every(x=>conf2.has(x))){clearTimeout(timer);if(mode!=="err")mode="ok"}}renderAll()};
+const fail=()=>{clearTimeout(timer);setMode("err")};
+const col=(path,set,name,chk)=>db.collection(path).onSnapshot(s=>{const m={};for(const d of s.docs){const x=d.data();if(x&&(!chk||chk(d.id)))m[d.id]=x}set(m);got(name,s)},fail);
+col("status",m=>stat=m,"status",id=>RX.test(id));
+col("fleet",m=>fleet=m,"fleet");
+col("ads",m=>ads=m,"ads");
+db.doc("config/main").onSnapshot(d=>{conf=d.exists&&d.data()?d.data():{};got("config",d)},fail);
+col("mitra",m=>mitra=m,"mitra");
+db.doc("config/sim").onSnapshot(d=>{simDb=d.exists&&d.data()?d.data():null;got("sim",d)},fail);
+if(uid)db.doc("orders/"+uid).onSnapshot(d=>{const x=d.exists?d.data():null;mine=Array.isArray(x?.list)?x.list:[];got("mine",d)},fail);
+if(admin)db.collection("orders").onSnapshot(s=>{const m={};for(const d of s.docs){const x=d.data();if(Array.isArray(x?.list))m[d.id]=x.list}all=m;got("all",s)},fail);
+renderAll();
+}
+route();start();
+}
+</script>
+</body>
+</html>
